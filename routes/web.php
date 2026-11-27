@@ -24,6 +24,12 @@ if (file_exists($posterSrc)) {
 
 // Public Routes (Bebas diakses oleh pengunjung umum tanpa login)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/diagram', function () {
+    return file_get_contents(public_path('diagram-perancangan.html'));
+})->name('diagram');
+Route::get('/mockup', function () {
+    return file_get_contents(public_path('download-mockup-ui.html'));
+})->name('mockup');
 Route::get('/video', function () {
     return file_get_contents(public_path('video-demo.html'));
 })->name('video.demo');
@@ -72,6 +78,9 @@ Route::middleware(['auth'])->prefix('mahasiswa')->name('mahasiswa.')->group(func
     Route::get('/dashboard', [MahasiswaController::class, 'dashboard'])->name('dashboard');
     Route::get('/review-status', [MahasiswaController::class, 'getReviewStatus'])->name('review-status');
     Route::post('/karya/store', [MahasiswaController::class, 'storeProject'])->name('karya.store');
+    Route::post('/karya/{id}/update', [MahasiswaController::class, 'updateProject'])->name('karya.update');
+    Route::put('/karya/{id}', [MahasiswaController::class, 'updateProject']);
+    Route::post('/karya/{id}/delete', [MahasiswaController::class, 'destroyProject'])->name('karya.delete');
     Route::delete('/karya/{id}', [MahasiswaController::class, 'destroyProject'])->name('karya.destroy');
     Route::get('/profil', [MahasiswaController::class, 'editProfile'])->name('profil');
     Route::post('/profil', [MahasiswaController::class, 'updateProfile'])->name('profil.update');

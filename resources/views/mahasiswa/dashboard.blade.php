@@ -1827,9 +1827,12 @@
                                         </a>
                                     @endif
 
-                                    <form action="{{ url('/mahasiswa/karya/' . $item->id) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Hapus karya ini dari portofolio Anda?')">
+                                    <button type="button" class="btn-table-action-dots" title="Edit Karya" onclick='openEditModal(@json($item))' style="color: #0284c7;">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+
+                                    <form action="{{ url('/mahasiswa/karya/' . $item->id . '/delete') }}" method="POST" style="margin: 0;" onsubmit="return confirm('Hapus karya &quot;{{ addslashes($item->title) }}&quot; dari portofolio Anda?')">
                                         @csrf
-                                        @method('DELETE')
                                         <button type="submit" class="btn-table-action-dots" title="Tarik / Hapus Karya">
                                             <i class="fa-solid fa-trash" style="color: #ef4444;"></i>
                                         </button>
@@ -2034,6 +2037,142 @@
         </div>
     </div>
 
+    <!-- Edit Project Modal -->
+    <div class="modal-overlay" id="editModal" onclick="closeEditModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-size: 1.35rem; font-weight: 800; color: #064e3b; letter-spacing: -0.01em;">
+                    <i class="fa-solid fa-pen-to-square" style="color: #0284c7; margin-right: 8px;"></i> EDIT KARYA MAHASISWA
+                </h3>
+                <button type="button" style="background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted);" onclick="closeEditModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="editProjectForm" action="" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="form-group-item">
+                    <label class="form-label-title">Judul Karya / Inovasi *</label>
+                    <input type="text" name="title" id="edit_title" class="search-input-field" style="padding: 10px 14px;" required>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title">Rumpun Kategori *</label>
+                    <select name="category" id="edit_category" class="dropdown-filter-select" style="width: 100%; padding: 10px 14px;" required>
+                        <option value="">-- Pilih Kategori Karya --</option>
+                        <option value="desain">Desain &amp; UI/UX</option>
+                        <option value="website">Website &amp; Web App</option>
+                        <option value="seni">Seni &amp; Ilustrasi</option>
+                        <option value="fotografi">Fotografis &amp; Sinema</option>
+                        <option value="iot">IoT &amp; Robotika</option>
+                        <option value="mobile">Aplikasi Mobile</option>
+                        <option value="game">Game &amp; Animasi</option>
+                        <option value="riset">Riset &amp; Sains Terapan</option>
+                    </select>
+                </div>
+
+                <!-- ===== TIPE PROYEK ===== -->
+                <div class="form-group-item">
+                    <label class="form-label-title">Tipe Proyek *</label>
+                    <div style="display: flex; gap: 14px; margin-top: 6px;">
+                        <label class="project-type-radio" id="editRadioIndividu">
+                            <input type="radio" name="project_type" id="edit_type_individu" value="individu" onchange="toggleEditCollabSection()">
+                            <div class="type-radio-card">
+                                <i class="fa-solid fa-user" style="font-size: 1.2rem; margin-bottom: 4px;"></i>
+                                <span style="font-weight: 700; font-size: 0.88rem;">Proyek Individu</span>
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">Dikerjakan sendiri</span>
+                            </div>
+                        </label>
+                        <label class="project-type-radio" id="editRadioKolaborasi">
+                            <input type="radio" name="project_type" id="edit_type_kolaborasi" value="kolaborasi" onchange="toggleEditCollabSection()">
+                            <div class="type-radio-card">
+                                <i class="fa-solid fa-people-group" style="font-size: 1.2rem; margin-bottom: 4px;"></i>
+                                <span style="font-weight: 700; font-size: 0.88rem;">Proyek Kolaborasi</span>
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">Tim beranggota</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ===== SECTION KOLABORATOR ===== -->
+                <div id="editCollabSection" style="display: none; margin-bottom: 16px;">
+                    <div style="background: #f0f2f5; border: 1.5px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-users-gear" style="color: #10b981; font-size: 1rem;"></i>
+                                <span style="font-weight: 800; font-size: 0.92rem; color: var(--text-main);">Anggota Tim Kolaborasi</span>
+                            </div>
+                            <button type="button" onclick="addEditCollaborator()" style="background: #10b981; color: #fff; border: none; padding: 6px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                                <i class="fa-solid fa-plus"></i> Tambah Anggota
+                            </button>
+                        </div>
+                        <div id="editCollabList">
+                            <!-- Row kolaborator akan diinject via JS -->
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+                            <i class="fa-solid fa-circle-info"></i> Tambahkan nama, NIM (opsional), dan peran/jobdesk setiap anggota tim. Maksimal 10 anggota.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title">Deskripsi &amp; Konsep Solusi * <span style="font-size:0.75rem; font-weight:500; color:var(--text-muted);">(Minimal 10 karakter)</span></label>
+                    <textarea name="description" id="edit_description" rows="4" class="search-input-field" style="padding: 10px 14px; width: 100%;" required minlength="10"></textarea>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title">Medium &amp; Tech Stack (Pisahkan dengan koma)</label>
+                    <input type="text" name="tech_stack" id="edit_tech_stack" class="search-input-field" style="padding: 10px 14px;" placeholder="Contoh: Flutter, Firebase, WebRTC, Figma">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group-item">
+                        <label class="form-label-title">Ganti Foto / Banner Karya (Opsional)</label>
+                        <input type="file" name="image" class="search-input-field" style="padding: 8px 12px; background: #fff;" accept="image/*">
+                        <small style="color: var(--text-muted); font-size: 0.72rem; display: block; margin-top: 4px;">Biarkan kosong jika tidak ingin mengubah banner yang ada.</small>
+                    </div>
+
+                    <div class="form-group-item">
+                        <label class="form-label-title">Atau Tautan Gambar Online (URL)</label>
+                        <input type="text" name="image_url" id="edit_image_url" class="search-input-field" style="padding: 10px 14px;" placeholder="https://images.unsplash.com/...">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group-item">
+                        <label class="form-label-title">Tautan Demo Live (Opsional)</label>
+                        <input type="text" name="demo_url" id="edit_demo_url" class="search-input-field" style="padding: 10px 14px;" placeholder="demo-proyek.com atau https://...">
+                    </div>
+
+                    <div class="form-group-item">
+                        <label class="form-label-title">Repositori GitHub / Dokumen</label>
+                        <input type="text" name="github_url" id="edit_github_url" class="search-input-field" style="padding: 10px 14px;" placeholder="github.com/akun/proyek">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group-item">
+                        <label class="form-label-title"><i class="fa-brands fa-youtube" style="color: #ef4444;"></i> Link YouTube (Video Karya)</label>
+                        <input type="text" name="youtube_url" id="edit_youtube_url" class="search-input-field" style="padding: 10px 14px;" placeholder="youtube.com/watch?v=...">
+                    </div>
+
+                    <div class="form-group-item">
+                        <label class="form-label-title"><i class="fa-brands fa-google-drive" style="color: #0284c7;"></i> Link Google Drive (File/Dokumen)</label>
+                        <input type="text" name="drive_url" id="edit_drive_url" class="search-input-field" style="padding: 10px 14px;" placeholder="drive.google.com/...">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn-topbar-web" onclick="closeEditModal()">Batal</button>
+                    <button type="submit" id="btnEditSubmitProject" class="btn-primary-action" style="background: #0284c7; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
+                        <i class="fa-solid fa-save"></i>
+                        <span>Simpan Perubahan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         function openUploadModal() {
             document.getElementById('uploadModal').classList.add('active');
@@ -2117,6 +2256,89 @@
         function removeCollaborator(rowId) {
             const row = document.getElementById(rowId);
             if (row) row.remove();
+        }
+
+        // ===== EDIT MODAL LOGIC =====
+        let editCollabCounter = 0;
+
+        function openEditModal(project) {
+            const form = document.getElementById('editProjectForm');
+            form.action = '{{ url("/mahasiswa/karya") }}/' + project.id + '/update';
+
+            document.getElementById('edit_title').value = project.title || '';
+            document.getElementById('edit_category').value = project.category || '';
+            document.getElementById('edit_description').value = project.description || '';
+            document.getElementById('edit_tech_stack').value = project.tech_stack || '';
+            document.getElementById('edit_image_url').value = (project.image_path && project.image_path.startsWith('http')) ? project.image_path : '';
+            document.getElementById('edit_demo_url').value = project.demo_url || '';
+            document.getElementById('edit_github_url').value = project.github_url || '';
+            document.getElementById('edit_youtube_url').value = project.youtube_url || '';
+            document.getElementById('edit_drive_url').value = project.drive_url || '';
+
+            // Set tipe proyek
+            const isCollab = project.project_type === 'kolaborasi';
+            document.getElementById('edit_type_individu').checked = !isCollab;
+            document.getElementById('edit_type_kolaborasi').checked = isCollab;
+
+            // Reset dan isi list kolaborator jika ada
+            const editList = document.getElementById('editCollabList');
+            editList.innerHTML = '';
+            editCollabCounter = 0;
+
+            if (isCollab && project.collaborators && project.collaborators.length > 0) {
+                project.collaborators.forEach(col => {
+                    addEditCollaborator(col.name, col.nim, col.jobdesk);
+                });
+            }
+
+            toggleEditCollabSection();
+
+            document.getElementById('editModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEditModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('editModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleEditCollabSection() {
+            const isKolaborasi = document.querySelector('input[name="project_type"]:checked', '#editProjectForm') ? 
+                document.getElementById('edit_type_kolaborasi').checked : false;
+            const section = document.getElementById('editCollabSection');
+            if (!section) return;
+
+            section.style.display = isKolaborasi ? 'block' : 'none';
+            section.querySelectorAll('input').forEach(inp => {
+                inp.disabled = !isKolaborasi;
+            });
+
+            if (isKolaborasi && document.getElementById('editCollabList').children.length === 0) {
+                addEditCollaborator();
+            }
+        }
+
+        function addEditCollaborator(name = '', nim = '', jobdesk = '') {
+            const list = document.getElementById('editCollabList');
+            if (list.children.length >= 10) {
+                alert('Maksimal 10 anggota kolaborasi.');
+                return;
+            }
+
+            const idx = editCollabCounter++;
+            const row = document.createElement('div');
+            row.className = 'collab-row';
+            row.id = 'editCollabRow' + idx;
+            row.innerHTML = `
+                <input type="text" name="collaborators[${idx}][name]" value="${name.replace(/"/g, '&quot;')}" placeholder="Nama anggota" required>
+                <input type="text" name="collaborators[${idx}][nim]" value="${nim.replace(/"/g, '&quot;')}" placeholder="NIM">
+                <input type="text" name="collaborators[${idx}][jobdesk]" value="${jobdesk.replace(/"/g, '&quot;')}" placeholder="Jobdesk / Peran (cth: UI Designer)" required>
+                <button type="button" class="btn-remove-collab" onclick="removeCollaborator('editCollabRow${idx}')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            list.appendChild(row);
         }
 
         function filterMhsTable() {

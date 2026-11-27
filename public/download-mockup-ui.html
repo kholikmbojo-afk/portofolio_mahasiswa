@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Lengkap SIC (Hitam Putih Monokrom Bab 4)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 24px 16px 80px;
+        }
+        .container { max-width: 1060px; margin: 0 auto; }
+        
+        .header-box {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 26px 28px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .header-box h1 { font-size: 22px; margin-bottom: 6px; }
+        .header-box p { color: #94a3b8; font-size: 13.5px; }
+
+        .nav-shortcuts {
+            background: #ffffff;
+            border: 2px solid #0f172a;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .nav-shortcuts span { font-size: 12.5px; font-weight: bold; margin-right: 6px; }
+        .nav-btn {
+            background: #f8fafc;
+            border: 1px solid #0f172a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f172a;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .nav-btn:hover {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 2px solid #0f172a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 4px 4px 0px #cbd5e1;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .card-header h2 { font-size: 16px; font-weight: bold; }
+
+        .btn-download {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-download:hover { background: #334155; }
+
+        .preview-box {
+            background: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .preview-box svg { max-width: 100%; height: auto; background: #ffffff; }
+
+        .caption-box {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>📐 Rancangan Antarmuka Sistem SIC (8 Wireframe Hitam-Putih Lengkap)</h1>
+        <p>Laporan Kerja Praktik &bull; Website Student Innovation and Creativity (SIC) &bull; Pustikom UIN Siber Syekh Nurjati Cirebon</p>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="nav-shortcuts">
+        <span>Lompat ke Gambar:</span>
+        <a class="nav-btn" href="#wf-beranda">1. Beranda</a>
+        <a class="nav-btn" href="#wf-jelajah">2. Jelajah Karya</a>
+        <a class="nav-btn" href="#wf-detail">3. Detail Karya</a>
+        <a class="nav-btn" href="#wf-login">4. Login &amp; SSO</a>
+        <a class="nav-btn" href="#wf-kelola">5. Pengelolaan Karya</a>
+        <a class="nav-btn" href="#wf-profile" style="background:#0f172a; color:#fff;">6. Edit Profil Mhs (Baru)</a>
+        <a class="nav-btn" href="#wf-mhs">7. Dashboard Mahasiswa</a>
+        <a class="nav-btn" href="#wf-admin">8. Dashboard Admin</a>
+    </div>
+
+    <!-- 1. BERANDA -->
+    <div class="card" id="wf-beranda">
+        <div class="card-header">
+            <h2>Gambar 4.5: Wireframe Rancangan Antarmuka Halaman Beranda Publik</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-beranda', 'Wireframe-01-Beranda-Publik')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-beranda" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="650" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/ — Portofolio Mahasiswa (SIC UIN Siber)</text>
+
+                <rect x="20" y="49" width="960" height="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="45" y="60" width="28" height="28" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="59" y="79" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">S</text>
+                <text x="82" y="75" font-size="13" font-weight="bold" fill="#0f172a">SIC PLATFORM</text>
+                <text x="82" y="86" font-size="8.5" fill="#64748b">UIN SIBER SYEKH NURJATI CIREBON</text>
+
+                <text x="520" y="79" font-size="11.5" font-weight="bold" fill="#0f172a">Beranda</text>
+                <text x="595" y="79" font-size="11.5" fill="#64748b">Kategori</text>
+                <text x="670" y="79" font-size="11.5" fill="#64748b">Semua Karya</text>
+
+                <rect x="780" y="60" width="70" height="28" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <text x="815" y="78" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Masuk</text>
+                <rect x="860" y="60" width="95" height="28" rx="6" fill="#0f172a"/>
+                <text x="907" y="78" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">Unggah Karya</text>
+
+                <rect x="40" y="115" width="920" height="225" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4"/>
+                <text x="500" y="195" font-size="78" font-weight="900" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" text-anchor="middle" letter-spacing="8">PORTOFOLIO</text>
+                <text x="500" y="212" font-size="44" font-weight="bold" font-style="italic" fill="#0f172a" text-anchor="middle">Mahasiswa</text>
+
+                <text x="500" y="248" font-size="11.5" fill="#475569" text-anchor="middle">Eksplorasi ragam karya inovatif, riset terapan, dan ekspresi kreatif mahasiswa dari berbagai program studi.</text>
+                <text x="500" y="265" font-size="11" fill="#64748b" text-anchor="middle">Wadah kurasi resmi bagi talenta muda kampus UIN Siber Syekh Nurjati Cirebon.</text>
+
+                <rect x="360" y="285" width="135" height="34" rx="17" fill="#0f172a"/>
+                <text x="427" y="306" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">⭐ Lihat Karya Terbaik</text>
+                <rect x="510" y="285" width="130" height="34" rx="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                <text x="575" y="306" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">☁️ Unggah Karyamu</text>
+
+                <rect x="450" y="358" width="100" height="18" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="371" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">CURATED SPOTLIGHT</text>
+                <text x="500" y="400" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">Karya Terbaik Mahasiswa</text>
+                <text x="500" y="416" font-size="11" fill="#64748b" text-anchor="middle">Pilihan proyek unggulan dengan tingkat inovasi tinggi dan telah terverifikasi dewan kurator.</text>
+
+                <g transform="translate(45, 435)">
+                    <rect x="0" y="0" width="285" height="210" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="0" y="0" width="285" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <line x1="0" y1="0" x2="285" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <line x1="285" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <text x="142" y="60" font-size="11" fill="#64748b" text-anchor="middle">[Foto Sampul Karya]</text>
+                    <rect x="12" y="10" width="85" height="18" rx="4" fill="#0f172a"/>
+                    <text x="54" y="23" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PILIHAN KURATOR</text>
+                    <rect x="235" y="10" width="38" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="254" y="23" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">❤️ 128</text>
+                    <text x="14" y="132" font-size="9" font-weight="bold" fill="#64748b">SAINS &amp; TEKNOLOGI</text>
+                    <text x="14" y="150" font-size="12.5" font-weight="bold" fill="#0f172a">E-Smart Campus Dashboard</text>
+                    <text x="14" y="167" font-size="10" fill="#64748b">Oleh: Muhammad Kholik &bull; TI</text>
+                    <rect x="14" y="177" width="50" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="39" y="189" font-size="8.5" fill="#475569" text-anchor="middle">Laravel</text>
+                    <rect x="68" y="177" width="55" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="95" y="189" font-size="8.5" fill="#475569" text-anchor="middle">Tailwind</text>
+                </g>
+
+                <g transform="translate(355, 435)">
+                    <rect x="0" y="0" width="285" height="210" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="0" y="0" width="285" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <line x1="0" y1="0" x2="285" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <line x1="285" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <text x="142" y="60" font-size="11" fill="#64748b" text-anchor="middle">[Foto Sampul Karya]</text>
+                    <rect x="12" y="10" width="85" height="18" rx="4" fill="#0f172a"/>
+                    <text x="54" y="23" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PILIHAN KURATOR</text>
+                    <rect x="235" y="10" width="38" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="254" y="23" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">❤️ 94</text>
+                    <text x="14" y="132" font-size="9" font-weight="bold" fill="#64748b">DESAIN &amp; KREATIF</text>
+                    <text x="14" y="150" font-size="12.5" font-weight="bold" fill="#0f172a">Redesign Portal Akademik Siber</text>
+                    <text x="14" y="167" font-size="10" fill="#64748b">Oleh: Tim Kreatif &bull; DKV</text>
+                    <rect x="14" y="177" width="45" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="36" y="189" font-size="8.5" fill="#475569" text-anchor="middle">Figma</text>
+                    <rect x="63" y="177" width="55" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="90" y="189" font-size="8.5" fill="#475569" text-anchor="middle">UI System</text>
+                </g>
+
+                <g transform="translate(665, 435)">
+                    <rect x="0" y="0" width="285" height="210" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="0" y="0" width="285" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <line x1="0" y1="0" x2="285" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <line x1="285" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <text x="142" y="60" font-size="11" fill="#64748b" text-anchor="middle">[Foto Sampul Karya]</text>
+                    <rect x="12" y="10" width="85" height="18" rx="4" fill="#0f172a"/>
+                    <text x="54" y="23" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PILIHAN KURATOR</text>
+                    <rect x="235" y="10" width="38" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="254" y="23" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">❤️ 86</text>
+                    <text x="14" y="132" font-size="9" font-weight="bold" fill="#64748b">SAINS &amp; TEKNOLOGI</text>
+                    <text x="14" y="150" font-size="12.5" font-weight="bold" fill="#0f172a">Smart Presensi Geolocation</text>
+                    <text x="14" y="167" font-size="10" fill="#64748b">Oleh: Ahmad Fauzi &bull; PJJ IF</text>
+                    <rect x="14" y="177" width="50" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="39" y="189" font-size="8.5" fill="#475569" text-anchor="middle">Flutter</text>
+                    <rect x="68" y="177" width="55" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="95" y="189" font-size="8.5" fill="#475569" text-anchor="middle">Firebase</text>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.5:</strong> Wireframe Halaman Beranda Publik memuat struktur Header Navigasi, Headline Title "PORTOFOLIO Mahasiswa", Tombol Call to Action, dan Grid 3 Kolom Karya Pilihan Kurator.
+        </div>
+    </div>
+
+    <!-- 2. JELAJAH KARYA -->
+    <div class="card" id="wf-jelajah">
+        <div class="card-header">
+            <h2>Gambar 4.6: Wireframe Rancangan Antarmuka Halaman Jelajah Karya (Katalog &amp; Filter)</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-jelajah', 'Wireframe-02-Jelajah-Karya')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-jelajah" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="650" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/semua-karya — Katalog Semua Karya Mahasiswa</text>
+
+                <rect x="20" y="49" width="960" height="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="45" y="60" width="28" height="28" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="59" y="79" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">S</text>
+                <text x="82" y="75" font-size="13" font-weight="bold" fill="#0f172a">SIC PLATFORM</text>
+                <text x="82" y="86" font-size="8.5" fill="#64748b">UIN SIBER SYEKH NURJATI</text>
+
+                <text x="520" y="79" font-size="11.5" fill="#64748b">Beranda</text>
+                <text x="595" y="79" font-size="11.5" fill="#64748b">Kategori</text>
+                <text x="670" y="79" font-size="11.5" font-weight="bold" fill="#0f172a">Semua Karya</text>
+
+                <rect x="860" y="60" width="95" height="28" rx="6" fill="#0f172a"/>
+                <text x="907" y="78" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">Unggah Karya</text>
+
+                <rect x="40" y="115" width="920" height="85" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+                <text x="60" y="148" font-size="20" font-weight="bold" fill="#0f172a">KATALOG SEMUA KARYA MAHASISWA</text>
+                <text x="60" y="172" font-size="11" fill="#64748b">Eksplorasi seluruh karya inovasi, desain grafis, riset ilmiah, dan kreasi digital mahasiswa UIN Siber yang telah terkurasi.</text>
+
+                <g transform="translate(40, 215)">
+                    <rect x="0" y="0" width="920" height="95" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    
+                    <rect x="18" y="14" width="670" height="34" rx="17" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="35" y="35" font-size="11" fill="#94a3b8">🔍 Cari karya berdasarkan judul, nama kreator, atau teknologi (misal: Laravel, Flutter, Figma)...</text>
+                    
+                    <rect x="705" y="14" width="195" height="34" rx="17" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="725" y="35" font-size="11" fill="#0f172a">Urutan: Terbaru ▼</text>
+
+                    <text x="18" y="73" font-size="10.5" font-weight="bold" fill="#0f172a">Kategori:</text>
+                    
+                    <rect x="80" y="60" width="60" height="22" rx="11" fill="#0f172a"/>
+                    <text x="110" y="75" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Semua</text>
+
+                    <rect x="148" y="60" width="120" height="22" rx="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="208" y="75" font-size="9.5" fill="#475569" text-anchor="middle">Sains &amp; Teknologi</text>
+
+                    <rect x="276" y="60" width="110" height="22" rx="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="331" y="75" font-size="9.5" fill="#475569" text-anchor="middle">Desain &amp; Kreatif</text>
+
+                    <rect x="394" y="60" width="130" height="22" rx="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="459" y="75" font-size="9.5" fill="#475569" text-anchor="middle">Riset &amp; Karya Tulis</text>
+
+                    <rect x="532" y="60" width="135" height="22" rx="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="599" y="75" font-size="9.5" fill="#475569" text-anchor="middle">Seni &amp; Sinematografi</text>
+
+                    <text x="895" y="75" font-size="10.5" fill="#64748b" text-anchor="end">Menampilkan 148 Karya</text>
+                </g>
+
+                <!-- Grid 3 Kolom Karya -->
+                <g transform="translate(40, 325)">
+                    <!-- Card 1 -->
+                    <rect x="0" y="0" width="290" height="225" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="0" y="0" width="290" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <line x1="0" y1="0" x2="290" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <line x1="290" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                    <text x="145" y="60" font-size="10.5" fill="#64748b" text-anchor="middle">[Foto Sampul]</text>
+                    <rect x="12" y="12" width="75" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                    <text x="49" y="25" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SAINS &amp; TI</text>
+                    <text x="14" y="138" font-size="12" font-weight="bold" fill="#0f172a">E-Smart Campus Dashboard</text>
+                    <text x="14" y="155" font-size="10" fill="#64748b">Oleh: Muhammad Kholik &bull; TI</text>
+                    <text x="14" y="176" font-size="9.5" fill="#475569">Tech: Laravel, Tailwind CSS</text>
+                    <line x1="14" y1="192" x2="276" y2="192" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="14" y="208" font-size="9.5" fill="#64748b">❤️ 128 Suka &bull; 👁️ 520 Views</text>
+                    <text x="276" y="208" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="end">Detail ➜</text>
+
+                    <!-- Card 2 -->
+                    <g transform="translate(315, 0)">
+                        <rect x="0" y="0" width="290" height="225" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <rect x="0" y="0" width="290" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="0" y1="0" x2="290" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                        <line x1="290" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                        <text x="145" y="60" font-size="10.5" fill="#64748b" text-anchor="middle">[Foto Sampul]</text>
+                        <rect x="12" y="12" width="75" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="49" y="25" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">DESAIN</text>
+                        <text x="14" y="138" font-size="12" font-weight="bold" fill="#0f172a">Redesign Portal Akademik Siber</text>
+                        <text x="14" y="155" font-size="10" fill="#64748b">Oleh: Tim Kreatif &bull; DKV</text>
+                        <text x="14" y="176" font-size="9.5" fill="#475569">Tech: Figma, UI System</text>
+                        <line x1="14" y1="192" x2="276" y2="192" stroke="#f1f5f9" stroke-width="1"/>
+                        <text x="14" y="208" font-size="9.5" fill="#64748b">❤️ 94 Suka &bull; 👁️ 340 Views</text>
+                        <text x="276" y="208" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="end">Detail ➜</text>
+                    </g>
+
+                    <!-- Card 3 -->
+                    <g transform="translate(630, 0)">
+                        <rect x="0" y="0" width="290" height="225" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <rect x="0" y="0" width="290" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="0" y1="0" x2="290" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                        <line x1="290" y1="0" x2="0" y2="110" stroke="#f1f5f9" stroke-width="1.5"/>
+                        <text x="145" y="60" font-size="10.5" fill="#64748b" text-anchor="middle">[Foto Sampul]</text>
+                        <rect x="12" y="12" width="75" height="18" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="49" y="25" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SAINS &amp; TI</text>
+                        <text x="14" y="138" font-size="12" font-weight="bold" fill="#0f172a">Smart Presensi Geolocation</text>
+                        <text x="14" y="155" font-size="10" fill="#64748b">Oleh: Ahmad Fauzi &bull; PJJ IF</text>
+                        <text x="14" y="176" font-size="9.5" fill="#475569">Tech: Flutter, Firebase</text>
+                        <line x1="14" y1="192" x2="276" y2="192" stroke="#f1f5f9" stroke-width="1"/>
+                        <text x="14" y="208" font-size="9.5" fill="#64748b">❤️ 86 Suka &bull; 👁️ 410 Views</text>
+                        <text x="276" y="208" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="end">Detail ➜</text>
+                    </g>
+                </g>
+
+                <!-- Paginasi -->
+                <g transform="translate(420, 580)">
+                    <rect x="0" y="0" width="30" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="15" y="18" font-size="11" fill="#475569" text-anchor="middle">«</text>
+
+                    <rect x="36" y="0" width="30" height="28" rx="4" fill="#0f172a"/>
+                    <text x="51" y="18" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+
+                    <rect x="72" y="0" width="30" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="87" y="18" font-size="11" fill="#475569" text-anchor="middle">2</text>
+
+                    <rect x="108" y="0" width="30" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="123" y="18" font-size="11" fill="#475569" text-anchor="middle">3</text>
+
+                    <rect x="144" y="0" width="30" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="159" y="18" font-size="11" fill="#475569" text-anchor="middle">»</text>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.6:</strong> Wireframe Halaman Jelajah Karya memuat Header Katalog, Pencarian Global, Filter Kategori Pills, Pengurutan Data, Grid Katalog Karya 3 Kolom, serta Paginasi Halaman.
+        </div>
+    </div>
+
+    <!-- 3. DETAIL KARYA -->
+    <div class="card" id="wf-detail">
+        <div class="card-header">
+            <h2>Gambar 4.7: Wireframe Rancangan Antarmuka Modal / Halaman Detail Karya &amp; Kolaborator</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-detail', 'Wireframe-03-Detail-Karya')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-detail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="650" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                
+                <g transform="translate(140, 45)">
+                    <rect x="0" y="0" width="720" height="590" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                    
+                    <rect x="0" y="0" width="720" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="24" y="26" font-size="11" font-weight="bold" fill="#64748b">INFORMASI RINCIAN INOVASI MAHASISWA</text>
+                    <text x="696" y="27" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="end">✕</text>
+
+                    <g transform="translate(24, 60)">
+                        <rect x="0" y="0" width="390" height="210" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+                        <line x1="0" y1="0" x2="390" y2="210" stroke="#f1f5f9" stroke-width="2"/>
+                        <line x1="390" y1="0" x2="0" y2="210" stroke="#f1f5f9" stroke-width="2"/>
+                        <text x="195" y="110" font-size="12" fill="#64748b" text-anchor="middle">[Dokumentasi Visual / Foto Sampul Full Res]</text>
+                        
+                        <rect x="14" y="14" width="85" height="20" rx="4" fill="#0f172a"/>
+                        <text x="56" y="28" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">SAINS &amp; TI</text>
+                    </g>
+
+                    <g transform="translate(435, 60)">
+                        <text x="0" y="18" font-size="18" font-weight="bold" fill="#0f172a">E-Smart Campus Dashboard</text>
+                        <text x="0" y="38" font-size="11" fill="#64748b">Platform Pemantauan Akademik Siber Real-time</text>
+
+                        <g transform="translate(0, 52)">
+                            <circle cx="16" cy="16" r="16" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="16" y="20" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">MK</text>
+                            <text x="40" y="15" font-size="11.5" font-weight="bold" fill="#0f172a">Muhammad Kholik</text>
+                            <text x="40" y="28" font-size="9.5" fill="#64748b">Teknik Informatika &bull; Angkatan 2022</text>
+                        </g>
+
+                        <rect x="0" y="98" width="85" height="24" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="42" y="114" font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">❤️ 128 Suka</text>
+
+                        <rect x="95" y="98" width="90" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="140" y="114" font-size="9.5" fill="#64748b" text-anchor="middle">👁️ 520 Dilihat</text>
+
+                        <text x="0" y="145" font-size="10.5" font-weight="bold" fill="#0f172a">Alat &amp; Teknologi (Tech Stack):</text>
+                        <g transform="translate(0, 155)">
+                            <rect x="0" y="0" width="55" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="27" y="14" font-size="9" fill="#0f172a" text-anchor="middle">Laravel</text>
+
+                            <rect x="62" y="0" width="55" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="89" y="14" font-size="9" fill="#0f172a" text-anchor="middle">MySQL</text>
+
+                            <rect x="124" y="0" width="60" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="154" y="14" font-size="9" fill="#0f172a" text-anchor="middle">Tailwind</text>
+
+                            <rect x="191" y="0" width="55" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="218" y="14" font-size="9" fill="#0f172a" text-anchor="middle">Alpine.js</text>
+                        </g>
+
+                        <rect x="0" y="188" width="125" height="32" rx="6" fill="#0f172a"/>
+                        <text x="62" y="208" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">🚀 Live Demo</text>
+
+                        <rect x="135" y="188" width="125" height="32" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="197" y="208" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">🔗 Repositori Git</text>
+                    </g>
+
+                    <line x1="24" y1="290" x2="696" y2="290" stroke="#cbd5e1" stroke-width="1"/>
+
+                    <g transform="translate(24, 305)">
+                        <text x="0" y="16" font-size="12" font-weight="bold" fill="#0f172a">Deskripsi Lengkap &amp; Solusi Inovasi:</text>
+                        <text x="0" y="38" font-size="10.5" fill="#475569">Sistem informasi dashboard terintegrasi yang dirancang untuk memantau aktivitas</text>
+                        <text x="0" y="54" font-size="10.5" fill="#475569">pembelajaran daring, presensi mahasiswa, dan evaluasi hasil belajar berbasis data analitik.</text>
+                        <text x="0" y="70" font-size="10.5" fill="#475569">Sistem ini mengadopsi arsitektur MVC 4-Tier dengan performa cepat dan responsif.</text>
+                    </g>
+
+                    <g transform="translate(435, 305)">
+                        <text x="0" y="16" font-size="12" font-weight="bold" fill="#0f172a">Tim Mahasiswa Berkontribusi (2 Orang):</text>
+                        
+                        <rect x="0" y="28" width="260" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="12" y="45" font-size="10.5" font-weight="bold" fill="#0f172a">1. Muhammad Kholik (NIM: 2281080001)</text>
+                        <text x="12" y="60" font-size="9" fill="#64748b">Peran: Fullstack Developer &amp; Project Lead</text>
+
+                        <rect x="0" y="78" width="260" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="12" y="95" font-size="10.5" font-weight="bold" fill="#0f172a">2. Fajar Ramadhan (NIM: 2281080015)</text>
+                        <text x="12" y="110" font-size="9" fill="#64748b">Peran: UI/UX Designer &amp; Tester</text>
+                    </g>
+
+                    <rect x="24" y="525" width="672" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="40" y="551" font-size="10.5" fill="#64748b">Karya ini telah lolos kurasi resmi Pustikom UIN Siber Syekh Nurjati Cirebon.</text>
+                    <rect x="560" y="533" width="120" height="28" rx="6" fill="#0f172a"/>
+                    <text x="620" y="551" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">❤️ Beri Apresiasi</text>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.7:</strong> Wireframe Modal Detail Karya memuat Foto Dokumentasi Resolusi Penuh, Profil Kreator, Apresiasi, Tech Stack, Tautan Live/GitHub, Deskripsi, dan Kolaborator Tim Mahasiswa.
+        </div>
+    </div>
+
+    <!-- 4. LOGIN -->
+    <div class="card" id="wf-login">
+        <div class="card-header">
+            <h2>Gambar 4.8: Wireframe Rancangan Antarmuka Halaman Autentikasi (Login &amp; SSO)</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-login', 'Wireframe-04-Halaman-Login')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-login" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="610" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/login — Portal Masuk Portofolio Mahasiswa</text>
+
+                <rect x="20" y="49" width="960" height="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="45" y="60" width="28" height="28" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="59" y="79" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">S</text>
+                <text x="82" y="75" font-size="13" font-weight="bold" fill="#0f172a">SIC PLATFORM</text>
+                <text x="82" y="86" font-size="8.5" fill="#64748b">UIN SIBER SYEKH NURJATI</text>
+                <text x="915" y="79" font-size="11" fill="#475569" text-anchor="end">← Kembali ke Beranda</text>
+
+                <g transform="translate(290, 120)">
+                    <rect x="0" y="0" width="420" height="470" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="135" y="24" width="150" height="20" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="210" y="38" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">PORTAL AUTENTIKASI KAMPUS</text>
+                    <text x="210" y="74" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">MASUK KE DASHBOARD</text>
+                    <text x="210" y="93" font-size="10.5" fill="#64748b" text-anchor="middle">Portal Kreator Mahasiswa dan Tim Administrator Pustikom.</text>
+
+                    <text x="35" y="132" font-size="10.5" font-weight="bold" fill="#0f172a">Email Resmi atau NIM Mahasiswa</text>
+                    <rect x="35" y="142" width="350" height="38" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="48" y="166" font-size="11" fill="#94a3b8">nama@mahasiswa.ac.id atau 2201010045</text>
+
+                    <text x="35" y="206" font-size="10.5" font-weight="bold" fill="#0f172a">Kata Sandi Akun</text>
+                    <rect x="35" y="216" width="350" height="38" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="48" y="240" font-size="11" fill="#94a3b8">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</text>
+                    <text x="365" y="240" font-size="11" fill="#64748b" text-anchor="end">👁️</text>
+
+                    <rect x="35" y="268" width="14" height="14" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="56" y="280" font-size="10.5" fill="#475569">Ingat sesi saya</text>
+                    <text x="385" y="280" font-size="10.5" fill="#0f172a" text-anchor="end">Lupa sandi?</text>
+
+                    <rect x="35" y="304" width="350" height="42" rx="8" fill="#0f172a"/>
+                    <text x="210" y="330" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Masuk Sekarang ➜</text>
+
+                    <line x1="35" y1="368" x2="180" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="210" y="372" font-size="10" fill="#64748b" text-anchor="middle">ATAU</text>
+                    <line x1="240" y1="368" x2="385" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+
+                    <rect x="35" y="388" width="350" height="38" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                    <text x="210" y="412" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">🏛️ Masuk dengan SSO UIN Siber Cirebon</text>
+                    <text x="210" y="450" font-size="10.5" fill="#64748b" text-anchor="middle">Belum punya akun? <tspan font-weight="bold" fill="#0f172a">Daftar Akun Mahasiswa</tspan></text>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.8:</strong> Wireframe Halaman Login memuat Formulir Kredensial, Opsi Ingat Sesi, Tombol Masuk, Integrasi Tombol Bridge SSO Kampus UIN Siber, serta Tautan Pendaftaran Akun.
+        </div>
+    </div>
+
+    <!-- 5. PENGELOLAAN KARYA -->
+    <div class="card" id="wf-kelola">
+        <div class="card-header">
+            <h2>Gambar 4.9: Wireframe Rancangan Antarmuka Form Pengelolaan &amp; Unggah Karya</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-kelola', 'Wireframe-05-Pengelolaan-Karya')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-kelola" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="670" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/mahasiswa/karya/create — Unggah Inovasi Baru</text>
+
+                <rect x="20" y="49" width="220" height="636" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="36" y="65" width="26" height="26" rx="5" fill="#0f172a"/>
+                <text x="49" y="82" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+                <text x="70" y="78" font-size="13" font-weight="bold" fill="#0f172a">SIC KREATOR</text>
+                <text x="70" y="89" font-size="8.5" fill="#64748b">PORTAL MAHASISWA</text>
+
+                <text x="50" y="132" font-size="11.5" fill="#475569">📊 Dashboard Saya</text>
+                <rect x="30" y="150" width="200" height="34" rx="6" fill="#0f172a"/>
+                <text x="50" y="171" font-size="11.5" font-weight="bold" fill="#ffffff">➕ Unggah Karya Baru</text>
+                <text x="50" y="210" font-size="11.5" fill="#475569">📁 Kelola Portofolio</text>
+                <text x="50" y="246" font-size="11.5" fill="#475569">👤 Profil Mahasiswa</text>
+
+                <g transform="translate(265, 75)">
+                    <text x="0" y="16" font-size="18" font-weight="bold" fill="#0f172a">UNGGAH KARYA INOVASI MAHASISWA</text>
+                    <text x="0" y="34" font-size="11" fill="#64748b">Lengkapi metadata karya Anda. Karya akan ditinjau kurator sebelum dipublikasikan.</text>
+
+                    <!-- Form Kiri -->
+                    <g transform="translate(0, 50)">
+                        <text x="0" y="12" font-size="11" font-weight="bold" fill="#0f172a">Judul Karya Inovasi *</text>
+                        <rect x="0" y="20" width="410" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="12" y="42" font-size="11" fill="#94a3b8">Misal: E-Smart Campus Dashboard</text>
+
+                        <text x="0" y="78" font-size="11" font-weight="bold" fill="#0f172a">Kategori Karya *</text>
+                        <rect x="0" y="86" width="410" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="12" y="108" font-size="11" fill="#0f172a">Sains &amp; Teknologi ▼</text>
+
+                        <text x="0" y="144" font-size="11" font-weight="bold" fill="#0f172a">Ringkasan Singkat (Short Abstract)</text>
+                        <rect x="0" y="152" width="410" height="50" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="12" y="174" font-size="10.5" fill="#94a3b8">Ringkasan singkat 1-2 kalimat untuk kartu beranda...</text>
+
+                        <text x="0" y="226" font-size="11" font-weight="bold" fill="#0f172a">Alat &amp; Teknologi (Tech Stack)</text>
+                        <rect x="0" y="234" width="410" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="12" y="256" font-size="10.5" fill="#475569">Laravel ×  Tailwind CSS ×  MySQL ×  [+ Tambah]</text>
+
+                        <text x="0" y="292" font-size="11" font-weight="bold" fill="#0f172a">Tautan Live Demo &amp; Repositori</text>
+                        <rect x="0" y="300" width="200" height="32" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="10" y="320" font-size="10" fill="#94a3b8">URL Demo...</text>
+                        <rect x="210" y="300" width="200" height="32" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="220" y="320" font-size="10" fill="#94a3b8">URL GitHub/Drive...</text>
+                    </g>
+
+                    <!-- Form Kanan: Upload File & Kolaborator -->
+                    <g transform="translate(435, 50)">
+                        <text x="0" y="12" font-size="11" font-weight="bold" fill="#0f172a">Thumbnail &amp; Foto Dokumentasi *</text>
+                        <rect x="0" y="20" width="265" height="135" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,4"/>
+                        <text x="132" y="70" font-size="24" fill="#64748b" text-anchor="middle">☁️</text>
+                        <text x="132" y="94" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Klik atau Drag Berkas Gambar</text>
+                        <text x="132" y="110" font-size="9" fill="#64748b" text-anchor="middle">Format JPG/PNG/WEBP (Maks 2MB)</text>
+
+                        <!-- Kolaborator Section -->
+                        <text x="0" y="180" font-size="11" font-weight="bold" fill="#0f172a">Anggota Tim Kolaborasi</text>
+                        <rect x="0" y="190" width="265" height="110" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <rect x="8" y="198" width="249" height="26" rx="4" fill="#f1f5f9"/>
+                        <text x="14" y="215" font-size="9.5" fill="#0f172a">Fajar Ramadhan (2281080015) ✕</text>
+                        
+                        <rect x="8" y="232" width="185" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                        <text x="14" y="250" font-size="9" fill="#94a3b8">Ketik NIM atau Nama...</text>
+                        <rect x="200" y="232" width="57" height="28" rx="4" fill="#0f172a"/>
+                        <text x="228" y="250" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">+ Tambah</text>
+                        
+                        <text x="8" y="285" font-size="8.5" fill="#64748b">*Kolaborator akan ikut tercantum di sertifikat/halaman karya.</text>
+                    </g>
+
+                    <!-- Tombol Simpan -->
+                    <g transform="translate(0, 420)">
+                        <rect x="0" y="0" width="700" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <rect x="420" y="8" width="130" height="32" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="485" y="28" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Simpan Draft</text>
+                        
+                        <rect x="560" y="8" width="130" height="32" rx="6" fill="#0f172a"/>
+                        <text x="625" y="28" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Ajukan Kurasi ➜</text>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.9:</strong> Wireframe Halaman Pengelolaan Karya memuat Form Input Judul, Kategori, Ringkasan, Tech Stack, Unggah Thumbnail, dan Manajemen Kolaborator Tim Mahasiswa.
+        </div>
+    </div>
+
+    <!-- 6. EDIT PROFIL MAHASISWA (BARU) -->
+    <div class="card" id="wf-profile">
+        <div class="card-header">
+            <h2>Gambar 4.10: Wireframe Rancangan Antarmuka Halaman Edit Profil Mahasiswa</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-profile', 'Wireframe-06-Edit-Profil-Mahasiswa')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-profile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="650" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/mahasiswa/profil — Kelola Informasi Profil &amp; Portofolio</text>
+
+                <!-- Sidebar Navigasi -->
+                <rect x="20" y="49" width="220" height="616" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="36" y="65" width="26" height="26" rx="5" fill="#0f172a"/>
+                <text x="49" y="82" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+                <text x="70" y="78" font-size="13" font-weight="bold" fill="#0f172a">SIC KREATOR</text>
+                <text x="70" y="89" font-size="8.5" fill="#64748b">PORTAL MAHASISWA</text>
+
+                <text x="50" y="132" font-size="11.5" fill="#475569">📊 Dashboard Saya</text>
+                <text x="50" y="168" font-size="11.5" fill="#475569">➕ Unggah Karya Baru</text>
+                <text x="50" y="204" font-size="11.5" fill="#475569">📁 Portofolio Saya</text>
+                <rect x="30" y="222" width="200" height="34" rx="6" fill="#0f172a"/>
+                <text x="50" y="243" font-size="11.5" font-weight="bold" fill="#ffffff">👤 Edit Profil Mahasiswa</text>
+
+                <!-- Konten Utama: 2 Kolom Layout -->
+                <g transform="translate(265, 75)">
+                    <text x="0" y="16" font-size="18" font-weight="bold" fill="#0f172a">PENGATURAN PROFIL MAHASISWA</text>
+                    <text x="0" y="34" font-size="11" fill="#64748b">Kelola informasi publik, data akademik, keahlian, dan tautan sosial media Anda.</text>
+
+                    <!-- Kolom Kiri: Kartu Avatar & Preview Profil -->
+                    <g transform="translate(0, 55)">
+                        <rect x="0" y="0" width="230" height="490" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                        
+                        <!-- Lingkaran Avatar & Tombol Ubah Foto -->
+                        <circle cx="115" cy="65" r="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+                        <text x="115" y="73" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">MK</text>
+                        <circle cx="145" cy="92" r="12" fill="#0f172a"/>
+                        <text x="145" y="96" font-size="10" fill="#ffffff" text-anchor="middle">📷</text>
+
+                        <rect x="45" y="120" width="140" height="24" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="115" y="135" font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Ganti Foto Profil</text>
+                        <text x="115" y="156" font-size="8" fill="#64748b" text-anchor="middle">JPG, PNG atau WEBP (Maks 1MB)</text>
+
+                        <line x1="20" y1="172" x2="210" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+
+                        <!-- Teks Info Preview -->
+                        <text x="115" y="196" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Muhammad Kholik</text>
+                        <text x="115" y="213" font-size="10" fill="#64748b" text-anchor="middle">Teknik Informatika</text>
+                        
+                        <rect x="55" y="224" width="120" height="20" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="115" y="237" font-size="9" font-family="monospace" fill="#0f172a" text-anchor="middle">NIM: 2281080001</text>
+
+                        <!-- Mini Stat -->
+                        <g transform="translate(18, 258)">
+                            <rect x="0" y="0" width="92" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                            <text x="46" y="24" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">4</text>
+                            <text x="46" y="40" font-size="8.5" fill="#64748b" text-anchor="middle">TOTAL KARYA</text>
+
+                            <rect x="102" y="0" width="92" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                            <text x="148" y="24" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">128</text>
+                            <text x="148" y="40" font-size="8.5" fill="#64748b" text-anchor="middle">APRESIASI</text>
+                        </g>
+
+                        <!-- Sosial Media Preview List -->
+                        <g transform="translate(20, 330)">
+                            <text x="0" y="12" font-size="9.5" font-weight="bold" fill="#0f172a">TAUTAN JEJARING:</text>
+                            <text x="0" y="32" font-size="9" fill="#475569">🌐 portfolio-kholik.dev</text>
+                            <text x="0" y="50" font-size="9" fill="#475569">🐙 github.com/kholikdev</text>
+                            <text x="0" y="68" font-size="9" fill="#475569">💼 linkedin.com/in/kholik</text>
+                        </g>
+                    </g>
+
+                    <!-- Kolom Kanan: Formulir Edit Profil -->
+                    <g transform="translate(250, 55)">
+                        <!-- Card 1: Data Akademik & Pribadi -->
+                        <rect x="0" y="0" width="450" height="235" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                        <text x="18" y="25" font-size="11" font-weight="bold" fill="#0f172a">INFORMASI AKADEMIK &amp; DASAR</text>
+                        <line x1="18" y1="36" x2="432" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+
+                        <!-- Field Nama & NIM -->
+                        <text x="18" y="55" font-size="9.5" font-weight="bold" fill="#0f172a">Nama Lengkap Mahasiswa *</text>
+                        <rect x="18" y="62" width="195" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="26" y="81" font-size="10" fill="#0f172a">Muhammad Kholik</text>
+
+                        <text x="230" y="55" font-size="9.5" font-weight="bold" fill="#0f172a">Nomor Induk Mahasiswa (NIM)</text>
+                        <rect x="230" y="62" width="202" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                        <text x="238" y="81" font-size="10" fill="#64748b">2281080001 (Terkunci SSO)</text>
+
+                        <!-- Field Email & Program Studi -->
+                        <text x="18" y="112" font-size="9.5" font-weight="bold" fill="#0f172a">Email Resmi Kampus *</text>
+                        <rect x="18" y="119" width="195" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="26" y="138" font-size="10" fill="#0f172a">kholik@mhs.syekhnurjati.ac.id</text>
+
+                        <text x="230" y="112" font-size="9.5" font-weight="bold" fill="#0f172a">Program Studi / Jurusan *</text>
+                        <rect x="230" y="119" width="202" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="238" y="138" font-size="10" fill="#0f172a">S1 Teknik Informatika</text>
+
+                        <!-- Field Bio Singkat -->
+                        <text x="18" y="168" font-size="9.5" font-weight="bold" fill="#0f172a">Bio Singkat &amp; Minat Riset</text>
+                        <rect x="18" y="176" width="414" height="44" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                        <text x="26" y="194" font-size="9.5" fill="#475569">Mahasiswa peminat Rekayasa Perangkat Lunak, UI/UX Design, dan Cloud Computing...</text>
+
+                        <!-- Card 2: Keahlian & Tautan Sosial Media -->
+                        <g transform="translate(0, 250)">
+                            <rect x="0" y="0" width="450" height="185" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                            <text x="18" y="25" font-size="11" font-weight="bold" fill="#0f172a">KEAHLIAN &amp; TAUTAN PORTOFOLIO</text>
+                            <line x1="18" y1="36" x2="432" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+
+                            <text x="18" y="55" font-size="9.5" font-weight="bold" fill="#0f172a">Keahlian / Skills Utama (Tags)</text>
+                            <rect x="18" y="62" width="414" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="26" y="81" font-size="9.5" fill="#475569">Laravel, Tailwind CSS, Vue.js, MySQL, REST API [+ Tambah]</text>
+
+                            <text x="18" y="112" font-size="9.5" font-weight="bold" fill="#0f172a">URL GitHub / GitLab</text>
+                            <rect x="18" y="119" width="195" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="26" y="138" font-size="9.5" fill="#94a3b8">https://github.com/username</text>
+
+                            <text x="230" y="112" font-size="9.5" font-weight="bold" fill="#0f172a">URL LinkedIn / Portofolio Web</text>
+                            <rect x="230" y="119" width="202" height="30" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <text x="238" y="138" font-size="9.5" fill="#94a3b8">https://linkedin.com/in/username</text>
+
+                            <text x="18" y="166" font-size="8.5" fill="#64748b">*Tautan ini akan tampil di kartu karya dan modal rincian inovasi publik Anda.</text>
+                        </g>
+
+                        <!-- Tombol Aksi Simpan & Batal -->
+                        <g transform="translate(0, 450)">
+                            <rect x="200" y="0" width="115" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="257" y="21" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Batal</text>
+
+                            <rect x="325" y="0" width="125" height="34" rx="6" fill="#0f172a"/>
+                            <text x="387" y="21" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">💾 Simpan Profil</text>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.10:</strong> Wireframe Halaman Edit Profil Mahasiswa memuat Pratinjau Foto Profil &amp; Statistik Karya, Form Biodata Akademik (Nama, NIM, Email, Prodi), Minat Riset/Bio, Tagging Keahlian, serta Tautan Portofolio Eksternal (GitHub/LinkedIn).
+        </div>
+    </div>
+
+    <!-- 7. DASHBOARD MAHASISWA -->
+    <div class="card" id="wf-mhs">
+        <div class="card-header">
+            <h2>Gambar 4.11: Wireframe Rancangan Antarmuka Dashboard Mahasiswa (Kreator)</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-mhs', 'Wireframe-07-Dashboard-Mahasiswa')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-mhs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="610" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/mahasiswa/dashboard — Dashboard Kreator</text>
+
+                <rect x="20" y="49" width="220" height="576" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="40" y="80" font-size="13" font-weight="bold" fill="#0f172a">SIC KREATOR</text>
+
+                <rect x="30" y="105" width="200" height="34" rx="6" fill="#0f172a"/>
+                <text x="50" y="126" font-size="11.5" font-weight="bold" fill="#ffffff">📊 Dashboard Saya</text>
+                <text x="50" y="165" font-size="11.5" fill="#475569">➕ Unggah Karya Baru</text>
+                <text x="50" y="200" font-size="11.5" fill="#475569">📁 Portofolio Saya</text>
+                <text x="50" y="235" font-size="11.5" fill="#475569">👤 Edit Profil</text>
+
+                <g transform="translate(265, 75)">
+                    <text x="0" y="20" font-size="20" font-weight="bold" fill="#0f172a">DASHBOARD PORTOFOLIO MAHASISWA</text>
+                    <text x="0" y="40" font-size="11" fill="#64748b">Selamat datang kembali, Muhammad Kholik (NIM: 2281080001)</text>
+
+                    <!-- 3 Metric Cards -->
+                    <g transform="translate(0, 60)">
+                        <rect x="0" y="0" width="220" height="85" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="18" y="26" font-size="11" fill="#64748b">TOTAL KARYA DIAJUKAN</text>
+                        <text x="18" y="58" font-size="26" font-weight="bold" fill="#0f172a">4</text>
+                        <text x="18" y="74" font-size="9" fill="#0f172a">Karya Inovasi</text>
+
+                        <rect x="240" y="0" width="220" height="85" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="258" y="26" font-size="11" fill="#64748b">LOLOS KURASI (PUBLIK)</text>
+                        <text x="258" y="58" font-size="26" font-weight="bold" fill="#0f172a">3</text>
+                        <text x="258" y="74" font-size="9" fill="#0f172a">Tayang di Beranda</text>
+
+                        <rect x="480" y="0" width="220" height="85" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                        <text x="498" y="26" font-size="11" fill="#64748b">MENUNGGU VERIFIKASI</text>
+                        <text x="498" y="58" font-size="26" font-weight="bold" fill="#0f172a">1</text>
+                        <text x="498" y="74" font-size="9" fill="#64748b">Sedang ditinjau</text>
+                    </g>
+
+                    <!-- Table -->
+                    <g transform="translate(0, 175)">
+                        <rect x="0" y="0" width="700" height="280" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="16" y="26" font-size="12" font-weight="bold" fill="#0f172a">Riwayat Pengajuan Karya Inovasi</text>
+
+                        <rect x="0" y="40" width="700" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="16" y="60" font-size="10" font-weight="bold" fill="#0f172a">JUDUL KARYA</text>
+                        <text x="280" y="60" font-size="10" font-weight="bold" fill="#0f172a">KATEGORI</text>
+                        <text x="430" y="60" font-size="10" font-weight="bold" fill="#0f172a">TANGGAL</text>
+                        <text x="530" y="60" font-size="10" font-weight="bold" fill="#0f172a">STATUS KURASI</text>
+                        <text x="640" y="60" font-size="10" font-weight="bold" fill="#0f172a">AKSI</text>
+
+                        <text x="16" y="98" font-size="11" font-weight="bold" fill="#0f172a">E-Smart Campus Dashboard</text>
+                        <text x="280" y="98" font-size="10.5" fill="#475569">Sains &amp; TI</text>
+                        <text x="430" y="98" font-size="10.5" fill="#64748b">12 Nov 2026</text>
+                        <rect x="530" y="85" width="85" height="18" rx="4" fill="#0f172a"/>
+                        <text x="572" y="98" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">APPROVED</text>
+                        <text x="640" y="98" font-size="10.5" font-weight="bold" fill="#0f172a">Ubah &bull; Hapus</text>
+
+                        <line x1="16" y1="115" x2="684" y2="115" stroke="#e2e8f0" stroke-width="1"/>
+
+                        <text x="16" y="140" font-size="11" font-weight="bold" fill="#0f172a">Aplikasi Klasifikasi Aksara Cirebon</text>
+                        <text x="280" y="140" font-size="10.5" fill="#475569">AI / Vision</text>
+                        <text x="430" y="140" font-size="10.5" fill="#64748b">15 Nov 2026</text>
+                        <rect x="530" y="127" width="85" height="18" rx="4" fill="#f1f5f9" stroke="#0f172a" stroke-width="1"/>
+                        <text x="572" y="140" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">PENDING</text>
+                        <text x="640" y="140" font-size="10.5" font-weight="bold" fill="#0f172a">Ubah &bull; Hapus</text>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.11:</strong> Wireframe Dashboard Mahasiswa memuat Kartu Ringkasan Metrik (Total Karya, Disetujui, Menunggu), serta Tabel Pemantauan Status Kurasi Karya.
+        </div>
+    </div>
+
+    <!-- 8. DASHBOARD ADMIN -->
+    <div class="card" id="wf-admin">
+        <div class="card-header">
+            <h2>Gambar 4.12: Wireframe Rancangan Antarmuka Dashboard Administrator Pustikom</h2>
+            <button class="btn-download" onclick="downloadAsPng('svg-admin', 'Wireframe-08-Dashboard-Admin')">⬇️ Download Gambar (PNG)</button>
+        </div>
+        <div class="preview-box">
+            <svg id="svg-admin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                <rect x="20" y="15" width="960" height="610" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="20" y="15" width="960" height="34" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+                <circle cx="40" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="56" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="72" cy="32" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="180" y="22" width="640" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+                <text x="500" y="36" font-size="10.5" fill="#64748b" text-anchor="middle">http://karyamahasiswa.test/admin/dashboard — Panel Kurator Pustikom</text>
+
+                <rect x="20" y="49" width="220" height="576" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="40" y="80" font-size="13" font-weight="bold" fill="#0f172a">ADMIN PUSTIKOM</text>
+
+                <rect x="30" y="105" width="200" height="34" rx="6" fill="#0f172a"/>
+                <text x="50" y="126" font-size="11.5" font-weight="bold" fill="#ffffff">🛡️ Antrean Kurasi (5)</text>
+                <text x="50" y="165" font-size="11.5" fill="#475569">📁 Data Semua Karya</text>
+                <text x="50" y="200" font-size="11.5" fill="#475569">👥 Data Mahasiswa</text>
+                <text x="50" y="235" font-size="11.5" fill="#475569">⚙️ Pengaturan Kurasi</text>
+
+                <g transform="translate(265, 75)">
+                    <text x="0" y="20" font-size="20" font-weight="bold" fill="#0f172a">PANEL KURASI &amp; VERIFIKASI KARYA</text>
+                    <text x="0" y="40" font-size="11" fill="#64748b">UIN Siber Syekh Nurjati Cirebon &bull; Pusat Teknologi Informasi &amp; Pangkalan Data</text>
+
+                    <!-- Toggle Mode Kurasi -->
+                    <rect x="0" y="60" width="700" height="50" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="16" y="88" font-size="11" font-weight="bold" fill="#0f172a">Mode Kurasi Aktif: Moderasi Manual (Semua karya wajib disetujui kurator Pustikom)</text>
+                    <rect x="580" y="73" width="105" height="26" rx="13" fill="#0f172a"/>
+                    <text x="632" y="90" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Ubah Mode</text>
+
+                    <!-- Antrean Table -->
+                    <g transform="translate(0, 130)">
+                        <rect x="0" y="0" width="700" height="320" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="16" y="26" font-size="12" font-weight="bold" fill="#0f172a">Antrean Karya Membutuhkan Verifikasi</text>
+
+                        <rect x="0" y="40" width="700" height="30" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="16" y="60" font-size="10" font-weight="bold" fill="#0f172a">KARYA &amp; MAHASISWA</text>
+                        <text x="310" y="60" font-size="10" font-weight="bold" fill="#0f172a">KATEGORI</text>
+                        <text x="440" y="60" font-size="10" font-weight="bold" fill="#0f172a">LAMPIRAN</text>
+                        <text x="560" y="60" font-size="10" font-weight="bold" fill="#0f172a">TINDAKAN KURATOR</text>
+
+                        <!-- Item 1 -->
+                        <text x="16" y="94" font-size="11" font-weight="bold" fill="#0f172a">Aplikasi Klasifikasi Aksara Cirebon</text>
+                        <text x="16" y="110" font-size="9.5" fill="#64748b">Oleh: Ahmad Fauzi (NIM: 2281080034) &bull; TI</text>
+                        <text x="310" y="102" font-size="10.5" fill="#0f172a">AI &amp; IoT</text>
+                        <text x="440" y="102" font-size="10" font-weight="bold" fill="#0f172a">Lihat Berkas 👁️</text>
+                        <rect x="545" y="88" width="65" height="24" rx="4" fill="#0f172a"/>
+                        <text x="577" y="104" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Setujui</text>
+                        <rect x="618" y="88" width="65" height="24" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="650" y="104" font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Tolak</text>
+
+                        <line x1="16" y1="128" x2="684" y2="128" stroke="#e2e8f0" stroke-width="1"/>
+
+                        <!-- Item 2 -->
+                        <text x="16" y="154" font-size="11" font-weight="bold" fill="#0f172a">Sistem Informasi Akreditasi Siber</text>
+                        <text x="16" y="170" font-size="9.5" fill="#64748b">Oleh: Dewi Sartika (NIM: 2281080055) &bull; SI</text>
+                        <text x="310" y="162" font-size="10.5" fill="#0f172a">Sains &amp; TI</text>
+                        <text x="440" y="162" font-size="10" font-weight="bold" fill="#0f172a">Lihat Berkas 👁️</text>
+                        <rect x="545" y="148" width="65" height="24" rx="4" fill="#0f172a"/>
+                        <text x="577" y="164" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Setujui</text>
+                        <rect x="618" y="148" width="65" height="24" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                        <text x="650" y="164" font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Tolak</text>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="caption-box">
+            <strong>Deskripsi Gambar 4.12:</strong> Wireframe Dashboard Administrator Pustikom memuat Pengaturan Mode Kurasi, Verifikasi Lampiran Berkas Karya, serta Aksi Setujui atau Tolak Pengajuan.
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadAsPng(svgId, fileName) {
+    const svgElement = document.getElementById(svgId);
+    if (!svgElement) return;
+
+    const xml = new XMLSerializer().serializeToString(svgElement);
+    const svgBlob = new Blob([xml], {type: 'image/svg+xml;charset=utf-8'});
+    const URL = window.URL || window.webkitURL || window;
+    const blobURL = URL.createObjectURL(svgBlob);
+
+    const image = new Image();
+    image.onload = function() {
+        const canvas = document.createElement('canvas');
+        const scale = 2; // High-DPI agar tajam di Word
+        canvas.width = svgElement.viewBox.baseVal.width * scale;
+        canvas.height = svgElement.viewBox.baseVal.height * scale;
+        const context = canvas.getContext('2d');
+        
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const downloadLink = document.createElement('a');
+        downloadLink.href = pngUrl;
+        downloadLink.download = fileName + '.png';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+        URL.revokeObjectURL(blobURL);
+    };
+    image.src = blobURL;
+}
+</script>
+
+</body>
+</html>

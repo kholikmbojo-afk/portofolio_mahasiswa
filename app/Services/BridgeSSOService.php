@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
+ * 
  * Service untuk integrasi Single Sign-On (SSO) Portal Kampus
  * Bridge API v2 (eCampuz / UIN Siber Syekh Nurjati Cirebon).
  */

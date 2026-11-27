@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salin ke Word: BAB V KESIMPULAN DAN SARAN</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            background: #f8fafc;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 45px 55px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        .btn-copy {
+            position: sticky;
+            top: 20px;
+            float: right;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        .btn-copy:hover {
+            background: #334155;
+        }
+        h1.title {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 24pt;
+            text-transform: uppercase;
+        }
+        h2.section-heading {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 18pt;
+            margin-bottom: 8pt;
+        }
+        p {
+            text-align: justify;
+            text-indent: 36pt;
+            margin-bottom: 12pt;
+        }
+        ol {
+            margin-left: 36pt;
+            margin-bottom: 14pt;
+            text-align: justify;
+        }
+        li {
+            margin-bottom: 8pt;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="report-content">
+    <button class="btn-copy" onclick="copyBab5()">📋 Salin BAB V ke Word</button>
+
+    <h1 class="title">BAB V<br>KESIMPULAN DAN SARAN</h1>
+
+    <h2 class="section-heading">A.&emsp;Kesimpulan</h2>
+    <p>Selama pelaksanaan kerja praktik di Pusat Teknologi Informasi dan Pangkalan Data (Pustikom) UIN Siber Syekh Nurjati Cirebon, telah berhasil dirancang dan dikembangkan website <i>Student Innovation and Creativity</i> (SIC) berbasis framework Laravel dan basis data MySQL. Kegiatan kerja praktik ini mencakup tahapan observasi permasalahan publikasi karya mahasiswa, analisis kebutuhan fungsional dan nonfungsional, perancangan arsitektur sistem berbasis MVC, pembuatan antarmuka (<i>wireframe</i>), hingga implementasi dan pengujian sistem. Hasil akhir dari kegiatan ini adalah terwujudnya platform repositori portofolio digital yang mampu menampung berbagai ragam inovasi mahasiswa dari lintas program studi secara terpusat, dilengkapi fitur katalog jelajah karya, manajemen multi-kolaborator tim, profil publik mahasiswa, alur kurasi verifikasi bertingkat oleh admin Pustikom, serta integrasi <i>Bridge Single Sign-On</i> (SSO) akun kampus.</p>
+
+    <p>Kelebihan utama dari sistem yang dikembangkan adalah tersedianya wadah publikasi karya yang terstandarisasi dan terverifikasi secara resmi oleh pihak kampus, mempermudah pelacakan rekam jejak inovasi mahasiswa, serta memiliki antarmuka yang responsif, interaktif, dan mudah digunakan (<i>usability</i> tinggi) berkat teknologi Tailwind CSS dan Alpine.js. Selain itu, alur moderasi kurasi yang fleksibel (dapat diatur manual maupun otomatis) memberikan kendali penuh bagi tim Pustikom dalam menjaga mutu dan kualitas konten yang dipublikasikan. Namun demikian, sistem ini masih memiliki beberapa keterbatasan, antara lain dukungan lampiran berkas yang saat ini masih terbatas pada dokumen gambar dan tautan repositori eksternal (belum mendukung pemutaran langsung berkas multimedia audio/video mandiri), serta mekanisme notifikasi revisi kurasi yang masih bersifat internal pada dashboard akun mahasiswa dan belum terintegrasi secara otomatis dengan notifikasi pesan instan seperti WhatsApp Gateway maupun surel (<i>email blast</i>).</p>
+
+    <h2 class="section-heading">B.&emsp;Saran</h2>
+    <p style="text-indent: 0; margin-bottom: 6pt;">Berdasarkan kekurangan dan keterbatasan yang ditemukan selama perancangan dan implementasi sistem, adapun saran-saran yang dapat diajukan sebagai solusi pengembangan berkelanjutan bagi website SIC ke depan adalah sebagai berikut:</p>
+    <ol>
+        <li><b>Pengembangan Fitur Multimedia Terintegrasi:</b> Menambahkan fitur pemutar media mandiri (<i>in-app video/audio player</i>) dan penampil dokumen PDF interaktif (<i>PDF viewer</i>) secara langsung di dalam modal detail karya, sehingga pengunjung dapat mengamati karya animasi, video sinematografi, atau artikel ilmiah tanpa harus dialihkan ke platform pihak ketiga.</li>
+        <li><b>Integrasi Sistem Notifikasi Otomatis (<i>Omnichannel Notification</i>):</b> Mengintegrasikan sistem notifikasi dengan <i>Application Programming Interface</i> (API) WhatsApp Gateway dan layanan SMTP Email Kampus, sehingga mahasiswa dapat menerima pemberitahuan instan di ponsel pintar secara seketika saat karyanya disetujui, ditolak, atau memerlukan revisi dari kurator Pustikom.</li>
+        <li><b>Penerapan Fitur Ekspor Portofolio Digital (<i>E-Curriculum Vitae</i>):</b> Menambahkan modul untuk mengunduh rekam jejak portofolio dan sertifikat keikutsertaan karya mahasiswa dalam format PDF resmi bertanda tangan digital kampus, sehingga dapat langsung dimanfaatkan mahasiswa sebagai portofolio lamaran kerja atau pendamping ijazah (SKPI).</li>
+        <li><b>Pengembangan Algoritma Rekomendasi Karya Berbasis Minat:</b> Menerapkan algoritma <i>machine learning</i> sederhana atau sistem filtering berbasis tag untuk memberikan rekomendasi karya serupa (<i>related projects</i>) kepada pengunjung berdasarkan riwayat pencarian dan kategori karya yang sering diakses.</li>
+    </ol>
+</div>
+
+<script>
+function copyBab5() {
+    const range = document.createRange();
+    range.selectNode(document.getElementById('report-content'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    try {
+        document.execCommand('copy');
+        alert('✅ Berhasil disalin! Buka Microsoft Word Anda lalu tekan Ctrl + V (Paste). Format teks dan Times New Roman akan langsung tertata rapi.');
+    } catch (err) {
+        alert('Gagal menyalin otomatis, silakan seleksi manual (Ctrl+A) lalu Copy (Ctrl+C).');
+    }
+    window.getSelection().removeAllRanges();
+}
+</script>
+
+</body>
+</html>

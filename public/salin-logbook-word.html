@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salin Logbook Kerja Praktik ke Word (Senin - Kamis)</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.35;
+            color: #000;
+            background: #f8fafc;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 45px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        .btn-copy {
+            position: sticky;
+            top: 20px;
+            float: right;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        .btn-copy:hover {
+            background: #334155;
+        }
+        h2.title {
+            text-align: center;
+            font-size: 13pt;
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        h3.subtitle {
+            text-align: center;
+            font-size: 11pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .identity-box {
+            margin-bottom: 16px;
+            font-size: 11pt;
+            font-weight: 600;
+        }
+        .identity-box table {
+            border: none;
+            width: auto;
+            margin: 0;
+        }
+        .identity-box td {
+            border: none;
+            padding: 2px 8px 2px 0;
+            font-size: 11pt;
+        }
+        table.logbook-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            font-size: 9.5pt;
+        }
+        table.logbook-table th, table.logbook-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        table.logbook-table th {
+            background-color: #f1f5f9;
+            text-align: center;
+            font-weight: bold;
+        }
+        .text-center { text-align: center; }
+        .highlight-bimbingan {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+        .signature-table {
+            width: 100%;
+            border: none;
+            margin-top: 30px;
+            font-size: 11pt;
+        }
+        .signature-table td {
+            border: none;
+            text-align: center;
+            width: 50%;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="logbook-content">
+    <button class="btn-copy" onclick="copyLogbook()">📋 Salin Semua Logbook ke Word</button>
+
+    <h2 class="title">LOGBOOK PESERTA KERJA PRAKTIK</h2>
+    <h3 class="subtitle">PROGRAM STUDI INFORMATIKA &bull; TAHUN AKADEMIK 2026</h3>
+
+    <div class="identity-box">
+        <table>
+            <tr><td>NAMA</td><td>:</td><td><b>Abd Kholik</b></td></tr>
+            <tr><td>NIM</td><td>:</td><td><b>2388010037</b></td></tr>
+            <tr><td>PERUSAHAAN / INSTANSI</td><td>:</td><td><b>Pusat Teknologi Informasi dan Pangkalan Data (Pustikom)</b></td></tr>
+            <tr><td>JADWAL KERJA</td><td>:</td><td><b>Senin s.d. Kamis (4 Hari Kerja / Minggu)</b></td></tr>
+            <tr><td>PERIODE KERJA PRAKTIK</td><td>:</td><td><b>03 September 2026 s.d. 03 Desember 2026 (3 Bulan)</b></td></tr>
+        </table>
+    </div>
+
+    <table class="logbook-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th style="width: 17%;">Hari/Tanggal</th>
+                <th style="width: 38%;">Deskripsi Kegiatan</th>
+                <th style="width: 32%;">Catatan</th>
+                <th style="width: 8%;">Paraf</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Kamis, 03-09-2026</td>
+                <td>Pelepasan mahasiswa magang dan pengarahan awal bersama DPL</td>
+                <td>Mengikuti acara pelepasan mahasiswa kerja praktik dan menerima arahan umum dari DPL terkait tata tertib, timeline, serta luaran magang.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Senin, 07-09-2026</td>
+                <td>Koordinasi awal penempatan kerja praktik di Pustikom</td>
+                <td>Melapor dan berkoordinasi dengan pimpinan serta staf Pustikom terkait pembagian divisi kerja dan pengenalan lingkungan kantor.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Selasa, 08-09-2026</td>
+                <td>Diskusi dan penentuan topik proyek sistem informasi</td>
+                <td>Membahas kebutuhan digitalisasi kampus; Pustikom mengarahkan pengembangan platform repositori portofolio inovasi mahasiswa (SIC).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>Rabu, 09-09-2026</td>
+                <td>Observasi awal publikasi karya mahasiswa di lingkungan kampus</td>
+                <td>Mengamati proses pendokumentasian karya mahasiswa yang selama ini masih tersebar di media sosial dan belum terdokumentasi terpusat.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td>Kamis, 10-09-2026</td>
+                <td>Penyusunan rencana kerja (<i>work plan</i>) dan timeline proyek</td>
+                <td>Menyusun jadwal pengerjaan sistem website SIC selama 3 bulan kerja praktik mulai dari analisis, desain, koding, hingga pengujian.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">6</td>
+                <td>Senin, 14-09-2026</td>
+                <td>Pelaksanaan wawancara kebutuhan dengan mahasiswa lintas prodi (Sesi 1)</td>
+                <td>Mewawancarai mahasiswa Fakultas Tarbiyah dan FSEI mengenai bentuk karya/produk kreatif yang dihasilkan dan kendala publikasinya.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">7</td>
+                <td>Selasa, 15-09-2026</td>
+                <td>Pelaksanaan wawancara kebutuhan dengan perwakilan mahasiswa TI &amp; DKV (Sesi 2)</td>
+                <td>Menggali kebutuhan fitur showcase aplikasi perangkat lunak, aset desain, UI/UX, dan kebutuhan pencantuman kolaborator tim.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">8</td>
+                <td>Rabu, 16-09-2026</td>
+                <td>Perumusan dan analisis hasil wawancara kebutuhan pengguna</td>
+                <td>Mengelompokkan masukan mahasiswa menjadi 3 aktor utama: Pengunjung Publik (Explore), Mahasiswa (Creator), dan Admin Pustikom (Curator).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">9</td>
+                <td>Kamis, 17-09-2026</td>
+                <td>Analisis kebutuhan fungsional dan nonfungsional website SIC</td>
+                <td>Merumuskan 15 poin kebutuhan fungsional sistem serta spesifikasi teknis framework Laravel, MySQL, dan keamanan akses data.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">10</td>
+                <td>Senin, 21-09-2026</td>
+                <td>Perancangan arsitektur sistem perangkat lunak (<i>System Architecture</i>)</td>
+                <td>Merancang diagram arsitektur 4-Tier MVC (Client Tier, Blade View Tier, Controller Tier, Eloquent ORM &amp; Database).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">11</td>
+                <td>Selasa, 22-09-2026</td>
+                <td>Pembuatan Use Case Diagram sistem KaryaMahasiswa (SIC)</td>
+                <td>Menggambarkan interaksi menyeluruh antara Pengunjung, Mahasiswa Kreator, dan Administrator Pustikom dalam Use Case Diagram.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">12</td>
+                <td>Rabu, 23-09-2026</td>
+                <td>Perancangan Activity Diagram alur pengajuan dan kurasi karya</td>
+                <td>Memodelkan alur bisnis mulai dari mahasiswa mengunggah karya, status pending, verifikasi kurator Pustikom, hingga terbit publik.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">13</td>
+                <td>Kamis, 24-09-2026</td>
+                <td>Perancangan basis data dan Entity Relationship Diagram (ERD)</td>
+                <td>Merancang relasi 5 tabel utama: <code>users</code>, <code>projects</code>, <code>categories</code>, <code>project_collaborators</code>, dan <code>settings</code>.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">14</td>
+                <td>Senin, 28-09-2026</td>
+                <td>Perancangan wireframe antarmuka Halaman Beranda Publik (Welcome Screen)</td>
+                <td>Membuat sketsa mockup tata letak Hero typography "PORTOFOLIO Mahasiswa", CTA buttons, statistik kampus, dan Curated Spotlight.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">15</td>
+                <td>Selasa, 29-09-2026</td>
+                <td>Perancangan wireframe Halaman Jelajah Karya (Katalog &amp; Filter)</td>
+                <td>Merancang antarmuka kotak pencarian global, pill filter kategori inovasi, dropdown sortir karya, dan layout grid 3 kolom.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">16</td>
+                <td>Rabu, 30-09-2026</td>
+                <td>Perancangan wireframe Modal Detail Karya dan Kolaborator Tim</td>
+                <td>Membuat rancangan pop-up informasi komprehensif: preview foto dokumen, profil kreator, tech stack, tombol eksternal, dan daftar tim.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">17</td>
+                <td>Kamis, 01-10-2026</td>
+                <td>Perancangan wireframe Form Upload Karya dan Edit Profil Mahasiswa</td>
+                <td>Merancang formulir interaktif pengunggahan karya, tag dinamis kolaborator mahasiswa, serta dashboard profil akademik kreator.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">18</td>
+                <td>Senin, 05-10-2026</td>
+                <td>Perancangan wireframe Dashboard Admin Verifikator Pustikom</td>
+                <td>Merancang antarmuka antrean kurasi verifikasi, tombol setujui/tolak karya ber-catatan, dan switch mode kurasi otomatis/manual.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">19</td>
+                <td>Selasa, 06-10-2026</td>
+                <td>Inisialisasi proyek dan instalasi framework Laravel di lingkungan lokal</td>
+                <td>Melakukan instalasi Laravel versi terbaru, konfigurasi web server Laragon, environment PHP 8.2+, dan manajemen dependensi Composer.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">20</td>
+                <td>Rabu, 07-10-2026</td>
+                <td>Pembuatan migrasi basis data (<i>database migrations</i>) dan skema tabel</td>
+                <td>Menyusun berkas migrasi tabel pengguna, karya, kategori, kolaborator, dan pengaturan sistem di MySQL.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">21</td>
+                <td>Kamis, 08-10-2026</td>
+                <td>Pembuatan database seeder dan model Eloquent ORM</td>
+                <td>Mengisi data awal kelompok kategori inovasi dan membuat relasi Model Eloquent (User, Project, Category, Collaborator).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">22</td>
+                <td>Senin, 12-10-2026</td>
+                <td>Pengembangan modul otentikasi pengguna (<i>Login &amp; Register</i>)</td>
+                <td>Membangun antarmuka dan logika registrasi mahasiswa serta pembatasan peran (<i>role-based access control</i>).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">23</td>
+                <td>Selasa, 13-10-2026</td>
+                <td>Integrasi layanan <i>Bridge Single Sign-On</i> (SSO) Kampus UIN Siber</td>
+                <td>Menyusun <code>BridgeSSOService</code> untuk memfasilitasi autentikasi otomatis akun resmi kampus berbasis NIM/Email mahasiswa.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">24</td>
+                <td>Rabu, 14-10-2026</td>
+                <td>Implementasi tata letak utama (<i>Master Blade Layout</i>) dan styling Tailwind CSS</td>
+                <td>Mengonfigurasi antarmuka dasar web yang modern, responsif, dan menyelaraskan tema warna identitas kampus UIN Siber Cirebon.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">25</td>
+                <td>Kamis, 15-10-2026</td>
+                <td>Pengembangan antarmuka Halaman Beranda Publik (<i>Homepage</i>)</td>
+                <td>Mengimplementasikan banner hero typography interaktif, metrik statistik karya kampus, dan cuplikan karya unggulan kurator.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">26</td>
+                <td>Senin, 19-10-2026</td>
+                <td>Pengembangan Halaman Jelajah Karya (<i>Explore Catalog</i>)</td>
+                <td>Membangun katalog karya dinamis dengan fitur pencarian teks instan, filter kategori, serta sistem paginasi halaman.</td>
+                <td></td>
+            </tr>
+            <tr class="highlight-bimbingan">
+                <td class="text-center"><b>27</b></td>
+                <td><b>Selasa, 20-10-2026</b></td>
+                <td><b>Bimbingan bersama Pembimbing Lapangan (Pustikom) terkait rancangan website</b></td>
+                <td><b>Mempresentasikan prototipe awal website SIC, struktur basis data, dan antarmuka beranda; menerima masukan penyempurnaan UI dan alur moderasi.</b></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">28</td>
+                <td>Rabu, 21-10-2026</td>
+                <td>Penyempurnaan antarmuka Modal Detail Karya interaktif (Alpine.js)</td>
+                <td>Menerapkan modal interaktif detail karya tanpa reload, tombol apresiasi (Likes) real-time via AJAX, dan counter penayangan (Views).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">29</td>
+                <td>Kamis, 22-10-2026</td>
+                <td>Penyusunan draf awal laporan kerja praktik (BAB I - BAB III)</td>
+                <td>Mengumpulkan dokumentasi profil instansi Pustikom, perumusan latar belakang, batasan masalah, dan metodologi pengembangan.</td>
+                <td></td>
+            </tr>
+            <tr class="highlight-bimbingan">
+                <td class="text-center"><b>30</b></td>
+                <td><b>Senin, 26-10-2026</b></td>
+                <td><b>Bimbingan bersama Dosen Pembimbing Lapangan (DPL) terkait penulisan laporan KP</b></td>
+                <td><b>Mengkonsultasikan draf penulisan laporan BAB I, II, dan III; memperoleh arahan terkait format sitasi, kerangka pembahasan, dan kaidah akademik.</b></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">31</td>
+                <td>Selasa, 27-10-2026</td>
+                <td>Perbaikan draf laporan kerja praktik sesuai masukan DPL</td>
+                <td>Merevisi sistematika penulisan laporan dan menyempurnakan landasan teori rekayasa perangkat lunak serta framework Laravel.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">32</td>
+                <td>Rabu, 28-10-2026</td>
+                <td>Pengembangan Dashboard Kreator Mahasiswa</td>
+                <td>Membangun halaman ringkasan metrik karya mahasiswa (Total Karya, Disetujui, Pending) dan tabel riwayat pengajuan karya.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">33</td>
+                <td>Kamis, 29-10-2026</td>
+                <td>Pengembangan Formulir Pengunggahan Karya Baru &amp; Validasi File</td>
+                <td>Menerapkan validasi ukuran berkas cover (maks 2MB), ekstensi gambar (JPG/PNG/WEBP), judul karya, deskripsi, dan tech stack tags.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">34</td>
+                <td>Senin, 02-11-2026</td>
+                <td>Pengembangan fitur Manajemen Kolaborator Tim Mahasiswa (<i>Multi-author</i>)</td>
+                <td>Membangun fitur pencarian dan penambahan rekan mahasiswa satu tim berdasarkan NIM agar tercantum resmi di kartu karya publik.</td>
+                <td></td>
+            </tr>
+            <tr class="highlight-bimbingan">
+                <td class="text-center"><b>35</b></td>
+                <td><b>Selasa, 03-11-2026</b></td>
+                <td><b>Bimbingan bersama Pembimbing Lapangan (Pustikom) terkait fitur &amp; tampilan baru</b></td>
+                <td><b>Mendemonstrasikan penambahan fitur kolaborator tim, form upload, dan dashboard kreator; mendiskusikan mekanisme kurasi verifikasi admin.</b></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">36</td>
+                <td>Rabu, 04-11-2026</td>
+                <td>Pengembangan Halaman Edit Profil dan Portofolio Mahasiswa</td>
+                <td>Membangun antarmuka biodata akademik (NIM readonly terkunci SSO), minat riset, tagging skills, dan tautan sosial (GitHub/LinkedIn).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">37</td>
+                <td>Kamis, 05-11-2026</td>
+                <td>Pengembangan Dashboard Verifikator Kurasi Administrator Pustikom</td>
+                <td>Membangun antrean karya masuk berstatus pending, fitur pratinjau dokumen karya, dan form catatan revisi penolakan.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">38</td>
+                <td>Senin, 09-11-2026</td>
+                <td>Implementasi fitur <i>Toggle Mode Kurasi</i> (Otomatis / Moderasi Manual)</td>
+                <td>Menambahkan konfigurasi dinamis bagi admin Pustikom untuk memilih apakah karya baru wajib ditinjau manual atau tayang otomatis.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">39</td>
+                <td>Selasa, 10-11-2026</td>
+                <td>Pembuatan fitur <i>Approve All Pending</i> dan aksi kurasi massal</td>
+                <td>Menyusun fungsi persetujuan massal satu klik untuk memudahkan kurator memvalidasi pengajuan karya dalam jumlah banyak.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">40</td>
+                <td>Rabu, 11-11-2026</td>
+                <td>Perancangan media promosi dan sosialisasi platform SIC</td>
+                <td>Merancang materi infografis, poster promosi resmi kampus, dan dokumentasi panduan penggunaan platform portofolio mahasiswa.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">41</td>
+                <td>Kamis, 12-11-2026</td>
+                <td>Penyusunan laporan kerja praktik BAB IV (Hasil dan Pembahasan) Bagian 1</td>
+                <td>Mendokumentasikan tahap persiapan, observasi, analisis kebutuhan pengguna, diagram arsitektur MVC, use case, dan ERD sistem.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">42</td>
+                <td>Senin, 16-11-2026</td>
+                <td>Penyusunan laporan kerja praktik BAB IV Bagian 2 (Wireframe Antarmuka)</td>
+                <td>Menyusun narasi akademik dan menyematkan 8 gambar rancangan antarmuka wireframe sistem (Beranda, Jelajah, Detail, Profil, Admin).</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">43</td>
+                <td>Selasa, 17-11-2026</td>
+                <td>Pelaksanaan pengujian fungsional sistem menggunakan <i>Black Box Testing</i></td>
+                <td>Menguji 34 skenario uji pada modul Autentikasi, Pengunjung Publik, Manajemen Karya, Profil Mahasiswa, dan Panel Kurasi Admin.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">44</td>
+                <td>Rabu, 18-11-2026</td>
+                <td>Dokumentasi hasil pengujian Black Box dan rekapitulasi data</td>
+                <td>Menyusun 6 tabel matriks pengujian fungsionalitas dan membuktikan tingkat keberhasilan sistem 100% valid sesuai spesifikasi.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">45</td>
+                <td>Kamis, 19-11-2026</td>
+                <td><i>Bug fixing</i> dan optimalisasi performa antarmuka website</td>
+                <td>Memperbaiki tata letak modal responsif pada layar smartphone, optimasi query database Eloquent, dan kecepatan aset web.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">46</td>
+                <td>Senin, 23-11-2026</td>
+                <td>Penyusunan draf laporan kerja praktik BAB V (Kesimpulan dan Saran)</td>
+                <td>Merumuskan kesimpulan hasil kegiatan KP, evaluasi kelebihan-kekurangan platform SIC, dan rekomendasi solusi pengembangan ke depan.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">47</td>
+                <td>Selasa, 24-11-2026</td>
+                <td>Uji coba menyeluruh (<i>End-to-End Testing</i>) alur operasional website</td>
+                <td>Melakukan simulasi pengunggahan karya oleh akun mahasiswa hingga proses verifikasi oleh akun admin Pustikom di server lokal.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">48</td>
+                <td>Rabu, 25-11-2026</td>
+                <td>Penyusunan lampiran dokumen laporan kerja praktik</td>
+                <td>Merapikan berkas lampiran diagram perancangan, tangkapan layar sistem, surat keterangan, dan logbook kegiatan harian.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">49</td>
+                <td>Kamis, 26-11-2026</td>
+                <td>Finalisasi draf lengkap naskah laporan kerja praktik</td>
+                <td>Melakukan peninjauan menyeluruh (proofreading) terhadap tata bahasa, format penomoran tabel/gambar, dan konsistensi naskah laporan.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">50</td>
+                <td>Senin, 30-11-2026</td>
+                <td>Pengemasan dan serah terima aset kode sumber (<i>Source Code Delivery</i>)</td>
+                <td>Menyiapkan repositori proyek, berkas konfigurasi env, panduan instalasi sistem, dan berkas cadangan database untuk Pustikom.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">51</td>
+                <td>Selasa, 01-12-2026</td>
+                <td>Presentasi final hasil pengembangan website SIC di hadapan tim Pustikom</td>
+                <td>Mempresentasikan hasil akhir website SIC kepada pembimbing lapangan dan staf IT Pustikom; sistem dinyatakan selesai dan diterima baik.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">52</td>
+                <td>Rabu, 02-12-2026</td>
+                <td>Pengurusan berkas penilaian dan tanda tangan pengesahan instansi</td>
+                <td>Meminta tanda tangan pengesahan laporan kerja praktik dan lembar penilaian magang kepada Pembimbing Lapangan Pustikom.</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="text-center">53</td>
+                <td>Kamis, 03-12-2026</td>
+                <td>Penutupan masa kerja praktik dan penyerahan laporan akhir</td>
+                <td>Berpamitan secara resmi dengan jajaran pimpinan dan staf Pustikom UIN Siber Syekh Nurjati Cirebon menandai selesainya masa KP 3 bulan.</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="signature-table">
+        <tr>
+            <td colspan="2" style="text-align: right; padding-right: 40px;">Cirebon, 03 Desember 2026</td>
+        </tr>
+        <tr>
+            <td>
+                Disiapkan Oleh,<br>Mahasiswa Kerja Praktik
+                <br><br><br><br>
+                <b><u>Abd Kholik</u></b><br>
+                NIM : 2388010037
+            </td>
+            <td>
+                Mengetahui,<br>Pembimbing Lapangan (Pustikom)
+                <br><br><br><br>
+                <b><u>(Nama Pembimbing Lapangan)</u></b><br>
+                NIP : ............................................
+            </td>
+        </tr>
+    </table>
+</div>
+
+<script>
+function copyLogbook() {
+    const range = document.createRange();
+    range.selectNode(document.getElementById('logbook-content'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    try {
+        document.execCommand('copy');
+        alert('✅ Berhasil disalin! Sekarang buka Microsoft Word Anda dan tekan Ctrl + V (Paste). Format tabel logbook, tanggal, dan isinya otomatis rapi.');
+    } catch (err) {
+        alert('Gagal menyalin otomatis, silakan seleksi manual (Ctrl+A) lalu Copy (Ctrl+C).');
+    }
+    window.getSelection().removeAllRanges();
+}
+</script>
+
+</body>
+</html>

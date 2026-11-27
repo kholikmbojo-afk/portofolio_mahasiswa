@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salin ke Word: Pengujian Black Box Sistem SIC</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            background: #f8fafc;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        .btn-copy {
+            position: sticky;
+            top: 20px;
+            float: right;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        .btn-copy:hover {
+            background: #334155;
+        }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24px; margin-bottom: 12px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18px; margin-bottom: 8px; }
+        p { text-align: justify; text-indent: 36pt; margin-bottom: 10pt; }
+        .no-indent { text-indent: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 7px 9px;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            text-align: center;
+            font-weight: bold;
+        }
+        .text-center { text-align: center; }
+        .caption-table {
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-indent: 0;
+            font-size: 11pt;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="report-content">
+    <button class="btn-copy" onclick="copyWholeReport()">📋 Salin Semua Teks &amp; Tabel ke Word</button>
+
+    <h2>E. Pengujian Sistem (Black Box Testing)</h2>
+    
+    <p>Pengujian sistem merupakan tahapan krusial untuk memastikan bahwa seluruh fungsi, alur logika, validasi data, serta hak akses pada website <i>Student Innovation and Creativity</i> (SIC) berjalan sesuai dengan kebutuhan yang telah didefinisikan sebelumnya pada tahap analisis kebutuhan.</p>
+
+    <p>Metode pengujian yang digunakan dalam pengembangan sistem ini adalah <b><i>Black Box Testing</i></b> (khususnya teknik <i>Equivalence Partitioning</i> dan <i>Boundary Value Analysis</i>). Pengujian <i>black box</i> berfokus pada fungsionalitas eksternal perangkat lunak tanpa harus melihat struktur kode internal program. Pengujian dilakukan dengan menguji berbagai skenario masukan (<i>input</i>), mengamati respon antarmuka dan basis data, serta memverifikasi kesesuaian antara hasil yang diharapkan (<i>expected result</i>) dengan hasil yang sebenarnya diperoleh (<i>actual result</i>).</p>
+
+    <p class="no-indent">Pengujian fungsionalitas website SIC dibagi menjadi 5 (lima) modul utama, yaitu:</p>
+    <ol style="margin-left: 36pt; margin-bottom: 14pt;">
+        <li>Pengujian Modul Autentikasi dan Hak Akses Pengguna.</li>
+        <li>Pengujian Modul Pengunjung Publik (Beranda, Katalog Jelajah, dan Interaksi).</li>
+        <li>Pengujian Modul Manajemen Karya Mahasiswa (Kreator).</li>
+        <li>Pengujian Modul Manajemen Profil Mahasiswa.</li>
+        <li>Pengujian Modul Kurasi dan Administrasi (Admin Pustikom).</li>
+    </ol>
+
+    <h3>1. Pengujian Modul Autentikasi dan Hak Akses</h3>
+    <p>Modul ini menguji fungsi pendaftaran akun, autentikasi login (baik menggunakan kredensial email/NIM maupun integrasi <i>Bridge SSO</i> Kampus), proteksi rute <i>middleware</i>, dan fungsi keluar sistem (<i>logout</i>).</p>
+
+    <div class="caption-table">Tabel 4.1 Skenario dan Hasil Pengujian Modul Autentikasi</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Kode Uji</th>
+                <th style="width: 18%;">Kasus Uji</th>
+                <th style="width: 20%;">Skenario Pengujian</th>
+                <th style="width: 18%;">Data Masukan (<i>Input</i>)</th>
+                <th style="width: 18%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Pengujian</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-01</b></td>
+                <td>Pendaftaran akun mahasiswa baru (Sukses)</td>
+                <td>Mengisi seluruh formulir registrasi dengan data valid</td>
+                <td>Nama: Muhammad Kholik<br>NIM: 2281080001<br>Email: kholik@mhs.ac.id<br>Password: rahasia123</td>
+                <td>Akun berhasil dibuat, tersimpan di database, dan otomatis dialihkan ke Dashboard Mahasiswa.</td>
+                <td>Berhasil terdaftar dan diarahkan ke Dashboard.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-02</b></td>
+                <td>Validasi pendaftaran dengan NIM / Email terdaftar</td>
+                <td>Mendaftarkan akun dengan NIM atau email yang sudah ada</td>
+                <td>NIM: 2281080001 (sudah ada di database)</td>
+                <td>Sistem menolak pendaftaran dan memunculkan peringatan <i>"NIM atau Email sudah terdaftar"</i>.</td>
+                <td>Muncul notifikasi validasi error di form.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-03</b></td>
+                <td>Validasi password kurang dari 8 karakter</td>
+                <td>Memasukkan kata sandi pendek saat registrasi</td>
+                <td>Password: <code>12345</code></td>
+                <td>Sistem menolak pendaftaran dan meminta kata sandi minimal 8 karakter.</td>
+                <td>Validasi muncul <i>"Password minimal 8 karakter"</i>.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-04</b></td>
+                <td>Login dengan kredensial valid</td>
+                <td>Menginput email/NIM dan kata sandi yang cocok</td>
+                <td>Username: <code>2281080001</code><br>Password: <code>rahasia123</code></td>
+                <td>Sistem mengenali identitas, membuat sesi login, dan mengarahkan ke dashboard.</td>
+                <td>Berhasil login dan masuk ke Dashboard Kreator.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-05</b></td>
+                <td>Login dengan kata sandi salah</td>
+                <td>Memasukkan kata sandi yang tidak sesuai</td>
+                <td>Username: <code>2281080001</code><br>Password: <code>salah123</code></td>
+                <td>Sistem menolak autentikasi dan menampilkan pesan <i>"Kredensial tidak cocok"</i>.</td>
+                <td>Muncul alert merah peringatan gagal login.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-06</b></td>
+                <td>Autentikasi via <i>Bridge SSO</i> Kampus</td>
+                <td>Menekan tombol <i>"Masuk dengan SSO UIN Siber"</i></td>
+                <td>Simulasi callback SSO kampus dengan token valid</td>
+                <td>Sistem memverifikasi token SSO dan mengizinkan masuk tanpa input password lokal.</td>
+                <td>Sesi SSO aktif dan langsung masuk ke dashboard.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-07</b></td>
+                <td>Keamanan rute (<i>Middleware Auth</i>)</td>
+                <td>Mengakses URL <code>/mahasiswa/dashboard</code> tanpa login</td>
+                <td>Akses URL langsung pada address bar</td>
+                <td>Sistem mencegat request dan me-redirect pengguna ke halaman login.</td>
+                <td>Pengguna dialihkan ke halaman <code>/login</code>.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-08</b></td>
+                <td>Hak akses peran (<i>Role-based Access</i>)</td>
+                <td>Mahasiswa mencoba mengakses URL <code>/admin/dashboard</code></td>
+                <td>Akun role mahasiswa membuka halaman admin</td>
+                <td>Sistem menolak akses (HTTP 403) atau mengembalikan pengguna ke dashboard mahasiswa.</td>
+                <td>Akses ditolak dan dialihkan secara aman.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-AUTH-09</b></td>
+                <td>Pengujian fungsi Logout</td>
+                <td>Menekan tombol <i>"Keluar Akun"</i> di dashboard</td>
+                <td>Klik tombol Logout</td>
+                <td>Sesi autentikasi dihapus dari server dan dialihkan ke Beranda publik.</td>
+                <td>Sesi berakhir dan diarahkan ke Beranda.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2. Pengujian Modul Pengunjung Publik</h3>
+    <p>Modul ini menguji fungsi yang dapat diakses oleh pengunjung umum tanpa login, seperti penelusuran katalog, pencarian, penyaringan (<i>filter</i>) kategori, modal rincian karya, serta pemberian apresiasi (<i>likes</i> &amp; <i>views</i>).</p>
+
+    <div class="caption-table">Tabel 4.2 Skenario dan Hasil Pengujian Modul Pengunjung Publik</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Kode Uji</th>
+                <th style="width: 18%;">Kasus Uji</th>
+                <th style="width: 20%;">Skenario Pengujian</th>
+                <th style="width: 18%;">Data Masukan (<i>Input</i>)</th>
+                <th style="width: 18%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Pengujian</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><b>TC-PUB-01</b></td>
+                <td>Menampilkan Beranda Publik</td>
+                <td>Membuka URL utama website (<code>/</code>)</td>
+                <td>Request HTTP GET <code>/</code></td>
+                <td>Tampil Hero Section, Tipografi "PORTOFOLIO Mahasiswa", dan daftar Curated Spotlight.</td>
+                <td>Tampilan termuat lengkap dan responsif.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-02</b></td>
+                <td>Pencarian pada halaman Jelajah</td>
+                <td>Mengetikkan kata kunci pada kolom Search Bar</td>
+                <td>Kata kunci: <i>"Smart Campus"</i></td>
+                <td>Menampilkan karya yang judul/deskripsinya memuat kata kunci tersebut.</td>
+                <td>Karya yang cocok tampil pada grid card.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-03</b></td>
+                <td>Pencarian data tidak ditemukan</td>
+                <td>Memasukkan kata kunci yang tidak ada di database</td>
+                <td>Kata kunci: <i>"xyz123tidakada"</i></td>
+                <td>Menampilkan ilustrasi <i>"Karya tidak ditemukan"</i> beserta saran pencarian.</td>
+                <td>Muncul <i>empty state</i> yang informatif.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-04</b></td>
+                <td>Filter berdasarkan Kategori</td>
+                <td>Memilih pill/badge kategori pada katalog</td>
+                <td>Klik kategori: <i>"Desain &amp; Kreatif"</i></td>
+                <td>Sistem memfilter daftar karya sesuai kategori yang dipilih.</td>
+                <td>Grid karya terfilter secara akurat.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-05</b></td>
+                <td>Pengurutan karya (<i>Sorting</i>)</td>
+                <td>Mengubah opsi urutan pada dropdown sortir</td>
+                <td>Pilih: <i>"Paling Populer"</i></td>
+                <td>Karya diurutkan berdasarkan jumlah apresiasi (Likes) terbanyak.</td>
+                <td>Urutan card berubah sesuai jumlah like tertinggi.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-06</b></td>
+                <td>Membuka Modal Detail Karya</td>
+                <td>Menekan salah satu card karya</td>
+                <td>Klik pada card inovasi</td>
+                <td>Muncul modal pop-up memuat foto dokumentasi, profil kreator, alat, deskripsi, dan tim.</td>
+                <td>Modal terbuka cepat dengan data sesuai database.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-07</b></td>
+                <td>Pemberian Apresiasi (<i>Like</i>)</td>
+                <td>Menekan tombol ikon <i>"Love / Apresiasi"</i></td>
+                <td>Klik tombol Like</td>
+                <td>Counter like bertambah 1 secara real-time via AJAX tanpa me-refresh halaman.</td>
+                <td>Nilai bertambah +1 dan tersimpan di database.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PUB-08</b></td>
+                <td>Pencatatan Penayangan (<i>Views</i>)</td>
+                <td>Pengunjung membuka detail rincian karya</td>
+                <td>Request view karya</td>
+                <td>Counter penayangan bertambah +1 di database secara otomatis.</td>
+                <td>Nilai views bertambah akurat.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3. Pengujian Modul Manajemen Karya Mahasiswa</h3>
+    <p>Modul ini menguji hak dan fungsionalitas kreator mahasiswa dalam mengunggah karya, menginput multi-kolaborator tim, menghapus karya, serta memantau status kurasi.</p>
+
+    <div class="caption-table">Tabel 4.3 Skenario dan Hasil Pengujian Modul Manajemen Karya</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Kode Uji</th>
+                <th style="width: 18%;">Kasus Uji</th>
+                <th style="width: 20%;">Skenario Pengujian</th>
+                <th style="width: 18%;">Data Masukan (<i>Input</i>)</th>
+                <th style="width: 18%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Pengujian</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><b>TC-MHS-01</b></td>
+                <td>Unggah karya baru lengkap (Sukses)</td>
+                <td>Mengisi formulir unggah dengan data dan gambar valid</td>
+                <td>Judul, Kategori, Deskripsi, Tech Stack, &amp; File Cover (1.2 MB)</td>
+                <td>Karya tersimpan dengan status <code>pending</code>, berkas terunggah, notifikasi sukses.</td>
+                <td>Karya tersimpan berstatus pending.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-02</b></td>
+                <td>Validasi unggah tanpa cover gambar</td>
+                <td>Mengosongkan lampiran berkas gambar</td>
+                <td>Field file sampul dikosongkan</td>
+                <td>Form menolak submit dengan pesan <i>"Berkas thumbnail wajib diunggah"</i>.</td>
+                <td>Submit tertahan dan muncul pesan validasi.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-03</b></td>
+                <td>Validasi format file tidak didukung</td>
+                <td>Mengunggah berkas selain JPG/PNG/WEBP</td>
+                <td>File: <code>dokumen.pdf</code></td>
+                <td>Sistem menolak dengan pesan format harus berupa gambar.</td>
+                <td>Validasi tipe berkas muncul dengan benar.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-04</b></td>
+                <td>Validasi ukuran berkas melebihi batas</td>
+                <td>Mengunggah berkas gambar lebih dari 2 MB</td>
+                <td>File gambar berukuran <code>4.5 MB</code></td>
+                <td>Sistem menolak dengan pesan ukuran file maksimal 2 MB.</td>
+                <td>Berkas ditolak sistem dengan pesan error.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-05</b></td>
+                <td>Tambah Kolaborator Tim</td>
+                <td>Memasukkan NIM rekan mahasiswa satu tim</td>
+                <td>NIM: <code>2281080015</code> (Fajar Ramadhan)</td>
+                <td>Sistem memverifikasi rekan dan menampilkannya sebagai anggota tim.</td>
+                <td>Nama rekan tim tersemat pada metadata karya.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-06</b></td>
+                <td>Menghapus karya milik sendiri</td>
+                <td>Menekan tombol <i>"Hapus"</i> pada tabel riwayat karya</td>
+                <td>Konfirmasi hapus</td>
+                <td>Data karya dan berkas fisik terhapus dari sistem.</td>
+                <td>Data terhapus dan tabel riwayat diperbarui.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-MHS-07</b></td>
+                <td>Proteksi hapus karya orang lain</td>
+                <td>Mencoba hapus karya mahasiswa lain lewat manipulasi ID</td>
+                <td>DELETE <code>/mahasiswa/karya/{id_orang_lain}</code></td>
+                <td>Sistem menolak aksi dengan respon 403 (Unauthorized).</td>
+                <td>Aksi dicegah, data tetap aman.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4. Pengujian Modul Manajemen Profil Mahasiswa</h3>
+    <p>Modul ini menguji kemampuan mahasiswa dalam memperbarui biodata, informasi akademik, keahlian, media sosial, serta foto avatar.</p>
+
+    <div class="caption-table">Tabel 4.4 Skenario dan Hasil Pengujian Modul Profil Mahasiswa</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Kode Uji</th>
+                <th style="width: 18%;">Kasus Uji</th>
+                <th style="width: 20%;">Skenario Pengujian</th>
+                <th style="width: 18%;">Data Masukan (<i>Input</i>)</th>
+                <th style="width: 18%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Pengujian</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><b>TC-PRF-01</b></td>
+                <td>Perbarui biodata profil dan kontak</td>
+                <td>Mengubah nama, bio, dan prodi mahasiswa</td>
+                <td>Nama: M. Kholik<br>Bio: Software Engineer</td>
+                <td>Data profil berhasil diperbarui dan muncul pesan sukses.</td>
+                <td>Biodata ter-update dan pesan sukses muncul.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PRF-02</b></td>
+                <td>Proteksi perubahan NIM mahasiswa</td>
+                <td>Memeriksa kolom input NIM pada form edit profil</td>
+                <td>Percobaan manipulasi nilai NIM</td>
+                <td>Input NIM berstatus <code>readonly</code> (terkunci sinkronisasi SSO kampus).</td>
+                <td>Kolom NIM tidak dapat diubah oleh mahasiswa.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PRF-03</b></td>
+                <td>Ubah Foto Avatar Profil</td>
+                <td>Mengunggah berkas foto avatar baru</td>
+                <td>File: <code>avatar-baru.png</code> (500 KB)</td>
+                <td>Foto profil lama digantikan foto baru dan avatar di navbar ter-update.</td>
+                <td>Foto avatar berhasil diperbarui.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-PRF-04</b></td>
+                <td>Perbarui tautan portofolio/sosmed</td>
+                <td>Mengisi tautan GitHub dan LinkedIn</td>
+                <td>GitHub: <code>github.com/kholikdev</code><br>LinkedIn: <code>linkedin.com/in/kholik</code></td>
+                <td>Tautan tersimpan dan tampil sebagai tombol pada modal karya publik.</td>
+                <td>Tautan eksternal berfungsi mengarah ke URL benar.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5. Pengujian Modul Kurasi dan Administrasi (Admin Pustikom)</h3>
+    <p>Modul ini menguji fungsi verifikasi karya yang masuk, persetujuan publikasi (<i>approve</i>), penolakan beserta catatan revisi (<i>reject</i>), dan pengaturan mode kurasi otomatis/manual.</p>
+
+    <div class="caption-table">Tabel 4.5 Skenario dan Hasil Pengujian Modul Kurasi Administrator</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Kode Uji</th>
+                <th style="width: 18%;">Kasus Uji</th>
+                <th style="width: 20%;">Skenario Pengujian</th>
+                <th style="width: 18%;">Data Masukan (<i>Input</i>)</th>
+                <th style="width: 18%;">Hasil yang Diharapkan</th>
+                <th style="width: 16%;">Hasil Pengujian</th>
+                <th style="width: 10%;">Kesimpulan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><b>TC-ADM-01</b></td>
+                <td>Tampilkan antrean kurasi (<i>Pending</i>)</td>
+                <td>Membuka Dashboard Admin Pustikom</td>
+                <td>Request GET <code>/admin/dashboard</code></td>
+                <td>Tampil daftar seluruh karya mahasiswa berstatus <code>pending</code> dan pratinjau berkas.</td>
+                <td>Karya pending tampil lengkap dengan preview.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-ADM-02</b></td>
+                <td>Setujui Publikasi Karya (<i>Approve</i>)</td>
+                <td>Menekan tombol <i>"Setujui"</i> pada antrean</td>
+                <td>Klik tombol Setujui</td>
+                <td>Status berubah menjadi <code>approved</code> dan karya langsung tampil di Beranda/Jelajah.</td>
+                <td>Status approved dan tayang di publik.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-ADM-03</b></td>
+                <td>Tolak Publikasi dengan Catatan</td>
+                <td>Menekan tombol <i>"Tolak"</i> dan isi alasan</td>
+                <td>Alasan: <i>"Cover dokumen kurang jelas"</i></td>
+                <td>Status berubah <code>rejected</code> dan catatan revisi terkirim ke mahasiswa.</td>
+                <td>Karya rejected dan catatan revisi tersampaikan.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-ADM-04</b></td>
+                <td>Persetujuan Massal (<i>Approve All</i>)</td>
+                <td>Menekan tombol <i>"Setujui Semua Antrean"</i></td>
+                <td>Klik tombol aksi massal</td>
+                <td>Seluruh karya dalam antrean sekaligus berubah status menjadi <code>approved</code>.</td>
+                <td>Semua karya pending disetujui serentak.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-ADM-05</b></td>
+                <td>Ubah Mode Kurasi (<i>Auto/Manual</i>)</td>
+                <td>Menekan switch mode kurasi</td>
+                <td>Klik toggle mode</td>
+                <td>Jika auto aktif, karya baru langsung tayang tanpa verifikasi manual admin.</td>
+                <td>Konfigurasi tersimpan dan bekerja sesuai toggle.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+            <tr>
+                <td class="text-center"><b>TC-ADM-06</b></td>
+                <td>Hapus karya melanggar aturan</td>
+                <td>Menekan tombol <i>"Hapus"</i> pada data karya</td>
+                <td>Klik Hapus permanen</td>
+                <td>Karya dihapus dari katalog publik dan database secara permanen.</td>
+                <td>Karya dan berkasnya terhapus tuntas.</td>
+                <td class="text-center"><b>Valid</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6. Kesimpulan Hasil Pengujian</h3>
+    <p>Berdasarkan keseluruhan hasil pengujian fungsionalitas yang telah dilaksanakan menggunakan metode <b><i>Black Box Testing</i></b> pada website <i>Student Innovation and Creativity</i> (SIC) UIN Siber Syekh Nurjati Cirebon, dapat dirangkum rekapitulasi pengujian pada tabel berikut:</p>
+
+    <div class="caption-table">Tabel 4.6 Rekapitulasi Hasil Pengujian Black Box</div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">No</th>
+                <th style="width: 32%;">Modul Pengujian</th>
+                <th style="width: 15%;">Jumlah Kasus Uji</th>
+                <th style="width: 15%;">Jumlah Valid</th>
+                <th style="width: 15%;">Jumlah Tidak Valid</th>
+                <th style="width: 15%;">Persentase</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Autentikasi dan Hak Akses</td>
+                <td class="text-center">9</td>
+                <td class="text-center">9</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Pengunjung Publik &amp; Interaksi</td>
+                <td class="text-center">8</td>
+                <td class="text-center">8</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Manajemen Karya Mahasiswa</td>
+                <td class="text-center">7</td>
+                <td class="text-center">7</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>Manajemen Profil Mahasiswa</td>
+                <td class="text-center">4</td>
+                <td class="text-center">4</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+            <tr>
+                <td class="text-center">5</td>
+                <td>Kurasi &amp; Administrasi Pustikom</td>
+                <td class="text-center">6</td>
+                <td class="text-center">6</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+            <tr style="font-weight: bold; background-color: #f1f5f9;">
+                <td colspan="2" class="text-center">TOTAL KESELURUHAN SISTEM</td>
+                <td class="text-center">34</td>
+                <td class="text-center">34</td>
+                <td class="text-center">0</td>
+                <td class="text-center">100%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Dari total <b>34 skenario pengujian</b> yang dilakukan pada seluruh modul, seluruh fungsionalitas sistem menghasilkan keluaran yang valid dan sesuai dengan ekspektasi rancangan (<i>100% success rate</i>). Dengan demikian, website SIC dinyatakan <b>layak dan siap untuk diimplementasikan</b> sebagai platform publikasi portofolio inovasi dan kreativitas resmi mahasiswa di lingkungan Universitas Islam Siber Syekh Nurjati Cirebon.</p>
+</div>
+
+<script>
+function copyWholeReport() {
+    const range = document.createRange();
+    range.selectNode(document.getElementById('report-content'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    try {
+        document.execCommand('copy');
+        alert('✅ Berhasil disalin! Sekarang buka Microsoft Word dan tekan tombol Ctrl + V (Paste). Format teks, font Times New Roman, dan tabel akan otomatis rapi.');
+    } catch (err) {
+        alert('Gagal menyalin otomatis, silakan seleksi manual (Ctrl+A) lalu Copy (Ctrl+C).');
+    }
+    window.getSelection().removeAllRanges();
+}
+</script>
+
+</body>
+</html>

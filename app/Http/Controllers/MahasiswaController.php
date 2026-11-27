@@ -34,7 +34,8 @@ class MahasiswaController extends Controller
             'total_views'    => (int) Project::where('user_id', $user->id)->sum('views_count'),
         ];
 
-        $myProjects = Project::where('user_id', $user->id)
+        $myProjects = Project::with('collaborators')
+            ->where('user_id', $user->id)
             ->latest()
             ->get();
 
@@ -220,6 +221,138 @@ class MahasiswaController extends Controller
 
 
 
+
+    /**
+     * Mahasiswa Mengupdate / Mengedit Karya Miliknya
+     */
+    public function updateProject(Request $request, $id)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Silakan masuk terlebih dahulu.');
+        }
+
+        $project = Project::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        // Normalisasi URL otomatis
+        $urlFields = ['demo_url', 'github_url', 'youtube_url', 'drive_url', 'image_url'];
+        $inputs = $request->all();
+        foreach ($urlFields as $field) {
+            if (!empty($inputs[$field])) {
+                $val = trim($inputs[$field]);
+                if (!preg_match('~^(?:f|ht)tps?://~i', $val)) {
+                    $inputs[$field] = 'https://' . $val;
+                }
+            }
+        }
+
+        if (($inputs['project_type'] ?? 'individu') !== 'kolaborasi') {
+            $inputs['collaborators'] = null;
+        }
+
+        $request->merge($inputs);
+
+        $validated = $request->validate([
+            'title'                      => 'required|string|max:255',
+            'project_type'               => 'required|in:individu,kolaborasi',
+            'category'                   => 'required|string|in:desain,website,seni,fotografi,iot,mobile,game,riset',
+            'description'                => 'required|string|min:10',
+            'tech_stack'                 => 'nullable|string|max:255',
+            'demo_url'                   => 'nullable|url|max:255',
+            'github_url'                 => 'nullable|url|max:255',
+            'youtube_url'                => 'nullable|url|max:255',
+            'drive_url'                  => 'nullable|url|max:500',
+            'image'                      => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'image_url'                  => 'nullable|url|max:500',
+            'collaborators'              => 'nullable|array|max:10',
+            'collaborators.*.name'       => 'required_if:project_type,kolaborasi|string|max:100',
+            'collaborators.*.nim'        => 'nullable|string|max:20',
+            'collaborators.*.jobdesk'    => 'required_if:project_type,kolaborasi|string|max:150',
+        ], [
+            'title.required'                      => 'Judul karya wajib diisi.',
+            'category.required'                   => 'Rumpun kategori karya wajib dipilih.',
+            'description.required'                => 'Deskripsi & konsep solusi karya wajib diisi.',
+            'description.min'                     => 'Deskripsi karya minimal 10 karakter.',
+            'image.image'                         => 'File banner karya harus berupa gambar (JPG, PNG, WebP).',
+            'image.max'                           => 'Ukuran gambar maksimal 10 MB.',
+            'demo_url.url'                        => 'Format tautan Demo Live tidak valid.',
+            'github_url.url'                      => 'Format tautan GitHub tidak valid.',
+            'youtube_url.url'                     => 'Format tautan YouTube tidak valid.',
+            'drive_url.url'                       => 'Format tautan Google Drive tidak valid.',
+            'image_url.url'                       => 'Format tautan gambar online tidak valid.',
+            'collaborators.*.name.required_if'    => 'Nama anggota tim kolaborasi wajib diisi.',
+            'collaborators.*.jobdesk.required_if' => 'Jobdesk/peran anggota tim kolaborasi wajib diisi.',
+        ]);
+
+        $imagePath = $project->image_path;
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $dest = public_path('uploads/projects');
+            if (!file_exists($dest)) {
+                @mkdir($dest, 0777, true);
+            }
+            $file->move($dest, $filename);
+            $imagePath = 'uploads/projects/' . $filename;
+
+            $rootDest = base_path('uploads/projects');
+            if (!file_exists($rootDest)) {
+                @mkdir($rootDest, 0777, true);
+            }
+            @copy($dest . '/' . $filename, $rootDest . '/' . $filename);
+        } elseif ($request->filled('image_url')) {
+            $imagePath = $request->input('image_url');
+        }
+
+        $categoryLabels = [
+            'desain'    => 'Desain & UI/UX',
+            'website'   => 'Website & Web App',
+            'seni'      => 'Seni & Ilustrasi',
+            'fotografi' => 'Fotografis & Sinema',
+            'iot'       => 'IoT & Robotika',
+            'mobile'    => 'Aplikasi Mobile',
+            'game'      => 'Game & Animasi',
+            'riset'     => 'Riset & Sains Terapan',
+        ];
+
+        $isAutoReview = Setting::isAutoReviewEnabled();
+
+        // Update atribut karya
+        $project->update([
+            'title'          => $validated['title'],
+            'category'       => $validated['category'],
+            'category_label' => $categoryLabels[$validated['category']] ?? 'Karya Kreatif',
+            'project_type'   => $validated['project_type'],
+            'description'    => $validated['description'],
+            'tech_stack'     => $validated['tech_stack'] ?? null,
+            'demo_url'       => $validated['demo_url'] ?? null,
+            'github_url'     => $validated['github_url'] ?? null,
+            'youtube_url'    => $validated['youtube_url'] ?? null,
+            'drive_url'      => $validated['drive_url'] ?? null,
+            'image_path'     => $imagePath,
+            // Jika auto review aktif, langsung set approved, jika sebelumnya rejected kembalikan ke pending atau approved
+            'status'         => $isAutoReview ? 'approved' : ($project->status === 'rejected' ? 'pending' : $project->status),
+        ]);
+
+        // Perbarui data kolaborator
+        \App\Models\ProjectCollaborator::where('project_id', $project->id)->delete();
+        if ($validated['project_type'] === 'kolaborasi' && !empty($validated['collaborators'])) {
+            foreach ($validated['collaborators'] as $i => $col) {
+                if (!empty(trim($col['name'])) && !empty(trim($col['jobdesk']))) {
+                    \App\Models\ProjectCollaborator::create([
+                        'project_id' => $project->id,
+                        'name'       => trim($col['name']),
+                        'nim'        => trim($col['nim'] ?? ''),
+                        'jobdesk'    => trim($col['jobdesk']),
+                        'order'      => $i,
+                    ]);
+                }
+            }
+        }
+
+        return back()->with('success', "Karya \"{$project->title}\" berhasil diperbarui!");
+    }
 
     /**
      * Mahasiswa Menghapus Karya Miliknya
