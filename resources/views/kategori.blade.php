@@ -153,8 +153,25 @@
     }
 
     @media (max-width: 900px) {
+        .category-page-hero {
+            padding: 35px 0 20px;
+        }
+        .category-giant-title {
+            font-size: 2.3rem;
+            line-height: 1.05;
+        }
+        .category-hero-desc {
+            font-size: 0.95rem;
+        }
         .categories-detailed-grid {
             grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .category-detail-card {
+            padding: 24px 20px;
+        }
+        .cat-card-title {
+            font-size: 1.4rem;
         }
     }
 </style>

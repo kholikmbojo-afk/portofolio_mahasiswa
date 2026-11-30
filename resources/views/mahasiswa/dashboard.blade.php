@@ -1381,6 +1381,191 @@
             background: #fee2e2;
             border-color: #ef4444;
         }
+
+        /* ===== MOBILE RESPONSIVE - Dashboard Mahasiswa ===== */
+        .mhs-sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 99;
+            backdrop-filter: blur(2px);
+        }
+
+        .mhs-mobile-topbar {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            /* Sidebar slide off-screen by default */
+            aside.mhs-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 150;
+            }
+
+            aside.mhs-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            /* Overlay visible (block) but invisible until active */
+            .mhs-sidebar-overlay {
+                display: block;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            .mhs-sidebar-overlay.active {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            /* Main workspace full width */
+            main.mhs-workspace {
+                margin-left: 0 !important;
+                border-left: none;
+                padding: 0 0 60px !important;
+                width: 100%;
+            }
+
+            /* Mobile sticky topbar */
+            .mhs-mobile-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 16px;
+                background: var(--sidebar-bg);
+                position: sticky;
+                top: 0;
+                z-index: 90;
+                color: #fff;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+            }
+
+            .btn-mobile-sidebar-toggle {
+                background: rgba(255,255,255,0.15);
+                border: none;
+                color: #fff;
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: background 0.2s;
+            }
+
+            .btn-mobile-sidebar-toggle:hover {
+                background: rgba(255,255,255,0.25);
+            }
+
+            /* Topbar workspace: stack jadi kolom */
+            .workspace-topbar {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 12px;
+                padding: 16px 16px 0 !important;
+                margin-bottom: 16px;
+            }
+
+            .workspace-header-left {
+                width: 100%;
+            }
+
+            .page-header-title {
+                font-size: 1.15rem !important;
+                white-space: normal !important;
+                line-height: 1.3 !important;
+            }
+
+            .workspace-topbar-actions {
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-left: 0;
+            }
+
+            .workspace-topbar-actions .btn-primary-action,
+            .workspace-topbar-actions .btn-topbar-web {
+                font-size: 0.78rem;
+                padding: 7px 12px;
+            }
+
+            /* Stat cards: 2 kolom */
+            .stat-cards-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px;
+                padding: 0 16px;
+            }
+
+            /* Info panel + table: padding horizontal */
+            .review-info-panel,
+            .table-panel-box {
+                margin: 0 16px;
+            }
+
+            /* Table horizontal scroll */
+            .table-panel-box .table-scroll-wrap,
+            .projects-table-wrap {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .projects-data-table {
+                min-width: 650px;
+            }
+
+            /* Stat cards section heading */
+            .stats-section-heading {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .stat-cards-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px;
+                padding: 0 12px;
+            }
+
+            .stat-card-box {
+                padding: 14px 12px !important;
+                min-height: 80px;
+            }
+
+            .stat-value-number {
+                font-size: 1.5rem !important;
+            }
+
+            .stat-label-text {
+                font-size: 0.72rem !important;
+            }
+
+            .review-info-panel,
+            .table-panel-box {
+                margin: 0 12px;
+            }
+
+            .workspace-topbar {
+                padding: 12px 12px 0 !important;
+            }
+
+            .workspace-topbar-actions {
+                gap: 6px;
+            }
+
+            .mhs-status-pill .pill-text {
+                display: none;
+            }
+
+            .mhs-status-pill {
+                padding: 6px 10px !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1407,6 +1592,20 @@
             }
         }
     @endphp
+    <!-- Mobile Sidebar Overlay -->
+    <div class="mhs-sidebar-overlay" id="mobileSidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Mobile Sticky Topbar -->
+    <div class="mhs-mobile-topbar">
+        <button class="btn-mobile-sidebar-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars" id="mobileSidebarIcon"></i>
+        </button>
+        <span style="font-weight:800;font-size:1rem;letter-spacing:-0.01em;">SIC Dashboard</span>
+        <a href="{{ url('/') }}" target="_blank" style="background:rgba(255,255,255,0.15);border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:0.95rem;flex-shrink:0;" title="Kunjungi Website">
+            <i class="fa-solid fa-globe"></i>
+        </a>
+    </div>
+
     <!-- Left Sidebar (Sesuai Layout Gambar Referensi) -->
     <aside class="mhs-sidebar">
         <a href="{{ url('/') }}" class="sidebar-brand-box">
@@ -2538,6 +2737,34 @@
 
         // Poll every 3 seconds for live changes
         setInterval(checkLiveReviewStatus, 3000);
+
+        // Mobile Sidebar Toggle
+        function toggleMobileSidebar() {
+            const sidebar = document.querySelector('aside.mhs-sidebar');
+            const overlay = document.getElementById('mobileSidebarOverlay');
+            const icon = document.getElementById('mobileSidebarIcon');
+            if (!sidebar || !overlay) return;
+
+            const isOpen = sidebar.classList.contains('mobile-open');
+            if (isOpen) {
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('active');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            } else {
+                sidebar.classList.add('mobile-open');
+                overlay.classList.add('active');
+                if (icon) icon.className = 'fa-solid fa-xmark';
+            }
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.querySelector('aside.mhs-sidebar');
+            const overlay = document.getElementById('mobileSidebarOverlay');
+            const icon = document.getElementById('mobileSidebarIcon');
+            if (sidebar) sidebar.classList.remove('mobile-open');
+            if (overlay) overlay.classList.remove('active');
+            if (icon) icon.className = 'fa-solid fa-bars';
+        }
     </script>
 </body>
 </html>

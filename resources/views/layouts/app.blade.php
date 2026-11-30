@@ -803,7 +803,72 @@
             color: var(--text-dark);
         }
 
-        /* Responsive */
+        /* Responsive Styles */
+        .btn-mobile-nav-toggle {
+            display: none;
+            background: #ffffff;
+            color: var(--text-dark);
+            border: 2px solid #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .btn-mobile-nav-toggle:hover {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .mobile-nav-drawer {
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            background: rgba(4, 120, 87, 0.98);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0 0 16px 16px;
+            margin: 0 -16px;
+            padding: 0 16px;
+        }
+
+        .mobile-nav-drawer.open {
+            max-height: 260px;
+            padding: 12px 16px 16px;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s ease;
+        }
+
+        .mobile-nav-links a:hover, .mobile-nav-links a.active {
+            background: rgba(240, 220, 158, 0.25);
+            color: var(--accent-gold);
+        }
+
         @media (max-width: 1024px) {
             .footer-grid-layout {
                 grid-template-columns: 1fr 1fr;
@@ -811,11 +876,65 @@
         }
 
         @media (max-width: 768px) {
-            .nav-links {
+            header {
+                padding: 12px 0;
+            }
+            .brand-sub {
                 display: none;
+            }
+            .brand-divider {
+                display: none;
+            }
+            .brand-link img {
+                width: 38px !important;
+                height: 38px !important;
+            }
+            .brand-name {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                display: none !important;
+            }
+            .btn-mobile-nav-toggle {
+                display: inline-flex;
+            }
+            .mobile-nav-drawer {
+                display: block;
+            }
+            .nav-auth-actions {
+                gap: 6px;
+            }
+            .btn-nav-search-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 0.88rem;
+            }
+            .btn-nav-login, .btn-nav-register {
+                padding: 7px 12px;
+                font-size: 0.78rem;
+                gap: 4px;
             }
             .footer-grid-layout {
                 grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            /* Modal Detail Pop-up Mobile Optimization */
+            .modal-card-box.modal-detail-card {
+                max-width: 96vw;
+                max-height: 94vh;
+                border-radius: 16px;
+            }
+            .modal-detail-banner-wrap {
+                height: 200px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 1.35rem;
+            }
+            .btn-nav-login span, .btn-nav-register span {
+                display: none;
             }
         }
     </style>
@@ -926,7 +1045,20 @@
                                 <i class="fa-solid fa-user-plus"></i> Register
                             </button>
                         @endauth
-                    </div>
+                    <!-- Mobile Hamburger Toggle Button -->
+                    <button type="button" class="btn-mobile-nav-toggle" id="mobileNavToggleBtn" onclick="toggleMobileNavMenu()" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars" id="mobileNavToggleIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Drawer Navigation Links -->
+                <div class="mobile-nav-drawer" id="mobileNavDrawer">
+                    <ul class="mobile-nav-links">
+                        <li><a href="{{ url('/') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}"><i class="fa-solid fa-house"></i> Beranda</a></li>
+                        <li><a href="{{ url('/') }}#tentang"><i class="fa-solid fa-circle-info"></i> Tentang</a></li>
+                        <li><a href="{{ url('/kategori') }}" class="{{ request()->routeIs('kategori') ? 'active' : '' }}"><i class="fa-solid fa-shapes"></i> Kategori</a></li>
+                        <li><a href="{{ url('/semua-karya') }}" class="{{ request()->routeIs('semua-karya') ? 'active' : '' }}"><i class="fa-solid fa-layer-group"></i> Semua Karya</a></li>
+                    </ul>
                 </div>
             </div>
         </header>
@@ -1759,13 +1891,59 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Like Toggle with backend database synchronization
+        // Mobile Navigation Toggle
+        function toggleMobileNavMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const icon = document.getElementById('mobileNavToggleIcon');
+            if (!drawer) return;
+            const isOpen = drawer.classList.contains('open');
+            if (isOpen) {
+                drawer.classList.remove('open');
+                if (icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            } else {
+                drawer.classList.add('open');
+                if (icon) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            }
+        }
+
+        // LocalStorage & Session Tracking for Liked Projects
+        function getLocalLikedProjects() {
+            try {
+                return JSON.parse(localStorage.getItem('sic_liked_projects') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function markProjectAsLikedLocally(id) {
+            try {
+                const list = getLocalLikedProjects();
+                if (!list.includes(Number(id))) {
+                    list.push(Number(id));
+                    localStorage.setItem('sic_liked_projects', JSON.stringify(list));
+                }
+            } catch (e) {}
+        }
+
+        // Like Toggle with backend database synchronization & anti-refresh double like
         function toggleProjectLike(btn, projectId) {
             const countEl = btn.querySelector('.like-number') || btn.querySelector('span');
             let count = countEl ? (parseInt(countEl.textContent) || 0) : 0;
 
-            if (btn.classList.contains('liked')) {
-                return; // Hindari spam klik jika sudah disukai
+            const localLiked = getLocalLikedProjects();
+            if (btn.classList.contains('liked') || localLiked.includes(Number(projectId))) {
+                // Beri efek visual bahwa sudah disukai
+                btn.classList.add('liked');
+                btn.style.background = '#ef4444';
+                btn.style.color = '#ffffff';
+                btn.style.borderColor = '#ef4444';
+                return;
             }
 
             btn.classList.add('liked');
@@ -1773,6 +1951,7 @@
             btn.style.background = '#ef4444';
             btn.style.color = '#ffffff';
             btn.style.borderColor = '#ef4444';
+            markProjectAsLikedLocally(projectId);
 
             if (projectId) {
                 fetch(`${APP_BASE_URL}/karya/${projectId}/like`, {
@@ -1791,6 +1970,23 @@
                 .catch(e => console.error(e));
             }
         }
+
+        // Inisialisasi status Like dari LocalStorage saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            const localLiked = getLocalLikedProjects();
+            if (localLiked.length > 0) {
+                document.querySelectorAll('.project-like-trigger').forEach(btn => {
+                    const onclickAttr = btn.getAttribute('onclick') || '';
+                    const match = onclickAttr.match(/toggleProjectLike\([^,]+,\s*(\d+)\)/);
+                    if (match && localLiked.includes(Number(match[1]))) {
+                        btn.classList.add('liked');
+                        btn.style.background = '#ef4444';
+                        btn.style.color = '#ffffff';
+                        btn.style.borderColor = '#ef4444';
+                    }
+                });
+            }
+        });
     </script>
     @yield('extra_js')
 </body>

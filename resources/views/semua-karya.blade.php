@@ -337,8 +337,52 @@
     }
 
     @media (max-width: 768px) {
+        .catalog-page-hero {
+            padding: 35px 0 20px;
+        }
+        .catalog-giant-title {
+            font-size: 2.3rem;
+            line-height: 1.05;
+        }
+        .catalog-hero-desc {
+            font-size: 0.95rem;
+        }
+        .catalog-control-panel {
+            padding: 16px;
+            margin-bottom: 25px;
+        }
+        .catalog-search-row {
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .catalog-search-input-wrap {
+            min-width: 100%;
+            padding: 8px 14px;
+        }
+        .catalog-sort-select {
+            width: 100%;
+        }
+        .filter-pills-wrap {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filter-pill-btn {
+            white-space: nowrap;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+        }
         .catalog-showcase-grid {
             grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .submission-cta-banner {
+            padding: 30px 20px;
+        }
+        .submission-cta-title {
+            font-size: 1.8rem;
         }
     }
 </style>
@@ -478,6 +522,10 @@
             card.setAttribute('data-title', item.title.toLowerCase());
             card.setAttribute('data-cat', item.category);
 
+            const isItemLiked = getLocalLikedProjects().includes(Number(item.id));
+            const likeTriggerClass = isItemLiked ? 'project-like-trigger liked' : 'project-like-trigger';
+            const likeTriggerStyle = isItemLiked ? 'background:#ef4444!important;color:#fff!important;border-color:#ef4444!important;' : '';
+
             // Banner: foto asli jika ada, fallback ke gradient
             let bannerHTML;
             if (item.imagePath) {
@@ -485,7 +533,7 @@
                     <div class="project-preview-banner" style="background: ${item.bgGradient}; padding: 0; overflow: hidden; position: relative;">
                         <img src="${item.imagePath}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="handleCardImgError(this)">
                         <span class="project-category-tag" style="position:absolute;top:14px;left:14px;">${item.categoryLabel}</span>
-                        <div class="project-like-trigger" style="position:absolute;top:14px;right:14px;" onclick="toggleProjectLike(this, ${item.id})">
+                        <div class="${likeTriggerClass}" style="position:absolute;top:14px;right:14px;${likeTriggerStyle}" onclick="toggleProjectLike(this, ${item.id})">
                             <i class="fa-solid fa-heart"></i> <span class="like-number">${item.likes}</span>
                         </div>
                     </div>`;
@@ -493,7 +541,7 @@
                 bannerHTML = `
                     <div class="project-preview-banner" style="background: ${item.bgGradient};">
                         <span class="project-category-tag">${item.categoryLabel}</span>
-                        <div class="project-like-trigger" onclick="toggleProjectLike(this, ${item.id})">
+                        <div class="${likeTriggerClass}" style="${likeTriggerStyle}" onclick="toggleProjectLike(this, ${item.id})">
                             <i class="fa-solid fa-heart"></i> <span class="like-number">${item.likes}</span>
                         </div>
                         <div class="project-banner-symbol"><i class="fa-solid ${item.icon}"></i></div>

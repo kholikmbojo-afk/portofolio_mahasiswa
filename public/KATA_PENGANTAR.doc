@@ -1,0 +1,97 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>KATA PENGANTAR - Laporan Kerja Praktik</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 3cm 2.5cm 2.5cm 3cm;
+}
+.title {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: bold;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+p {
+    text-align: justify;
+    text-indent: 1.25cm;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+ol {
+    margin-top: 6px;
+    margin-bottom: 12px;
+    padding-left: 1.25cm;
+    text-align: justify;
+}
+li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+.signature-wrap {
+    margin-top: 36px;
+    float: right;
+    width: 250px;
+    text-align: left;
+}
+</style>
+</head>
+<body>
+
+<div class="title">KATA PENGANTAR</div>
+
+<p>
+Puji dan syukur senantiasa penulis panjatkan ke hadirat Allah SWT atas limpahan rahmat, taufik, serta hidayah-Nya, sehingga penulis dapat menyelesaikan kegiatan Kerja Praktik (KP) beserta penyusunan Laporan Kerja Praktik ini dengan baik dan lancar. Shalawat beserta salam semoga senantiasa tercurahkan kepada junjungan alam Nabi Muhammad SAW, beserta keluarga, sahabat, dan seluruh umatnya hingga akhir zaman.
+</p>
+
+<p>
+Laporan Kerja Praktik dengan judul <strong>&ldquo;Rancang Bangun Sistem Informasi Portofolio Karya Mahasiswa (SIC &ndash; Student Innovation &amp; Creativity) Berbasis Website pada Pusat Teknologi Informasi dan Pangkalan Data (PUSTIKOM) UIN Siber Syekh Nurjati Cirebon&rdquo;</strong> ini disusun guna memenuhi salah satu syarat kelulusan mata kuliah Kerja Praktik pada Program Studi Informatika / Sistem Informasi, Fakultas Sains dan Teknologi, Universitas Islam Negeri Siber Syekh Nurjati Cirebon.
+</p>
+
+<p>
+Dalam pelaksanaan kerja praktik serta penyusunan laporan ini, penulis mendapatkan banyak bimbingan, arahan, dukungan moral, serta bantuan dari berbagai pihak. Oleh karena itu, dengan penuh rasa hormat dan ketulusan hati, penulis menyampaikan ucapan terima kasih yang sebesar-besarnya kepada:
+</p>
+
+<ol>
+    <li>Bapak <strong>Prof. Dr. H. Aan Jaelani, M.Ag.</strong> selaku Rektor UIN Siber Syekh Nurjati Cirebon.</li>
+    <li>Bapak/Ibu Dekan Fakultas Sains dan Teknologi UIN Siber Syekh Nurjati Cirebon beserta jajaran pimpinan fakultas.</li>
+    <li>Bapak/Ibu Ketua Jurusan dan Sekretaris Jurusan yang telah memberikan izin dan kelancaran administratif pelaksanaan kerja praktik.</li>
+    <li>Bapak/Ibu Dosen Pembimbing Lapangan (DPL) Kerja Praktik yang telah dengan penuh kesabaran meluangkan waktu memberikan bimbingan, koreksi, serta arahan yang sangat berharga selama proses penyusunan laporan ini.</li>
+    <li>Bapak Kepala Pusat Teknologi Informasi dan Pangkalan Data (PUSTIKOM) UIN Siber Syekh Nurjati Cirebon yang telah memberikan kesempatan dan fasilitas kepada penulis untuk melaksanakan kegiatan kerja praktik.</li>
+    <li>Bapak/Ibu Pembimbing Lapangan di PUSTIKOM UIN Siber Syekh Nurjati Cirebon yang telah membimbing, memberikan transfer wawasan teknis, serta masukan konstruktif dalam pengembangan sistem website portofolio karya ini.</li>
+    <li>Seluruh staf dan karyawan di lingkungan PUSTIKOM UIN Siber Syekh Nurjati Cirebon atas keramahan, kerja sama, dan bantuan yang diberikan selama kegiatan kerja praktik berlangsung.</li>
+    <li>Kedua orang tua tercinta dan keluarga besar, yang senantiasa melangitkan doa tulus, memberikan motivasi tiada henti, serta pengorbanan moril maupun materil demi keberhasilan pendidikan penulis.</li>
+    <li>Rekan-rekan mahasiswa seperjuangan kerja praktik dan teman-teman satu angkatan atas semangat, diskusi, kebersamaan, dan dukungan yang luar biasa selama ini.</li>
+</ol>
+
+<p>
+Penulis menyadari sepenuhnya bahwa penyusunan laporan kerja praktik ini masih jauh dari kesempurnaan, baik dari segi penyajian materi, teknik penulisan, maupun fungsionalitas sistem yang dikembangkan. Oleh sebab itu, penulis mengharapkan kritik dan saran yang membangun dari segenap pembaca demi penyempurnaan karya ilmiah di masa mendatang.
+</p>
+
+<p>
+Akhir kata, penulis berharap semoga laporan kerja praktik ini dapat memberikan kontribusi nyata, manfaat akademis, serta referensi yang berguna bagi instansi PUSTIKOM UIN Siber Syekh Nurjati Cirebon, almamater tercinta, dan seluruh pihak yang membutuhkan.
+</p>
+
+<div class="signature-wrap">
+    Cirebon, &nbsp;&nbsp;&nbsp;&nbsp; Desember 2026<br><br>
+    Penulis,<br><br><br><br>
+    <strong>Abd. Kholik</strong><br>
+    NIM. .........................
+</div>
+
+</body>
+</html>

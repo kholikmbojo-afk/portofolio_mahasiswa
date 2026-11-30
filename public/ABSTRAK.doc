@@ -1,0 +1,54 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>ABSTRAK - Laporan Kerja Praktik</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.0;
+    color: #000;
+    margin: 3cm 2.5cm 2.5cm 3cm;
+}
+.title {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: bold;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+p {
+    text-align: justify;
+    line-height: 1.0;
+    margin-bottom: 14px;
+}
+.keywords {
+    text-align: justify;
+    line-height: 1.0;
+    margin-top: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="title">ABSTRAK</div>
+
+<p>
+Pendokumentasian karya inovasi mahasiswa di lingkungan kampus kerap belum terkelola secara terpusat, sehingga potensi karya akademik dan kreativitas mahasiswa sulit terpublikasi secara luas. Kerja praktik ini dilaksanakan di Pusat Teknologi Informasi dan Pangkalan Data (PUSTIKOM) UIN Siber Syekh Nurjati Cirebon yang bertujuan untuk merancang dan membangun sistem informasi portofolio karya mahasiswa berbasis website bernama <em>Student Innovation and Creativity</em> (SIC). Metode pelaksanaan yang diterapkan mengadopsi model <em>Waterfall</em> yang mencakup tahap analisis kebutuhan melalui wawancara dan observasi, perancangan sistem dengan UML dan ERD, implementasi penulisan kode program menggunakan kerangka kerja Laravel dan MySQL, serta pengujian fungsionalitas menggunakan metode <em>Black Box Testing</em>. Hasil kerja praktik berupa sistem website SIC yang memfasilitasi mahasiswa dalam mengunggah, mengedit, dan mempublikasikan karya secara mandiri maupun tim, katalog jelajah karya terkurasi, serta dasbor kurator dengan opsi persetujuan otomatis. Berdasarkan pengujian, seluruh modul sistem berjalan valid dan siap digunakan. Disimpulkan bahwa sistem SIC berhasil menjadi wadah representatif repositori digital karya mahasiswa di PUSTIKOM. Disarankan agar sistem ini dikembangkan lebih lanjut melalui integrasi autentikasi <em>Single Sign-On</em> kampus serta penambahan fitur analitik rekam jejak portofolio alumni.
+</p>
+
+<p class="keywords">
+<strong>Kata Kunci:</strong> Portofolio Karya, Website, Laravel, PUSTIKOM, Black Box Testing.
+</p>
+
+</body>
+</html>
