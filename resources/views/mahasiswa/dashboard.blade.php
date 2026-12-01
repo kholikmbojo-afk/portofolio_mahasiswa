@@ -1341,13 +1341,14 @@
         /* Collaborator Row */
         .collab-row {
             display: grid;
-            grid-template-columns: 1fr 100px 1fr 36px;
+            grid-template-columns: 112px 1fr 110px 1fr 36px;
             gap: 8px;
             margin-bottom: 8px;
             align-items: center;
         }
 
-        .collab-row input {
+        .collab-row input,
+        .collab-row select {
             padding: 8px 10px;
             border-radius: 8px;
             border: 1.5px solid var(--border-color);
@@ -1356,10 +1357,21 @@
             outline: none;
             background: #ffffff;
             transition: border-color 0.2s ease;
+            width: 100%;
         }
 
-        .collab-row input:focus {
+        .collab-row input:focus,
+        .collab-row select:focus {
             border-color: var(--accent-gold);
+        }
+
+        @media (max-width: 640px) {
+            .collab-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+                padding-bottom: 8px;
+                border-bottom: 1px dashed var(--border-color);
+            }
         }
 
         .btn-remove-collab {
@@ -2430,6 +2442,14 @@
             }
         });
 
+        function updateCollabIdPlaceholder(selectEl) {
+            const row = selectEl.closest('.collab-row');
+            if (!row) return;
+            const idInput = row.querySelector('.collab-id-input');
+            if (!idInput) return;
+            idInput.placeholder = (selectEl.value === 'mahasiswa') ? 'NIM' : 'NIP';
+        }
+
         function addCollaborator() {
             const list = document.getElementById('collabList');
             if (list.children.length >= 10) {
@@ -2442,8 +2462,13 @@
             row.className = 'collab-row';
             row.id = 'collabRow' + idx;
             row.innerHTML = `
+                <select name="collaborators[${idx}][member_type]" onchange="updateCollabIdPlaceholder(this)">
+                    <option value="mahasiswa">Mahasiswa</option>
+                    <option value="dosen">Dosen</option>
+                    <option value="dpl">DPL</option>
+                </select>
                 <input type="text" name="collaborators[${idx}][name]" placeholder="Nama anggota" required>
-                <input type="text" name="collaborators[${idx}][nim]" placeholder="NIM">
+                <input type="text" class="collab-id-input" name="collaborators[${idx}][nim]" placeholder="NIM">
                 <input type="text" name="collaborators[${idx}][jobdesk]" placeholder="Jobdesk / Peran (cth: UI Designer)" required>
                 <button type="button" class="btn-remove-collab" onclick="removeCollaborator('collabRow${idx}')">
                     <i class="fa-solid fa-xmark"></i>
@@ -2486,7 +2511,7 @@
 
             if (isCollab && project.collaborators && project.collaborators.length > 0) {
                 project.collaborators.forEach(col => {
-                    addEditCollaborator(col.name, col.nim, col.jobdesk);
+                    addEditCollaborator(col.name, col.nim, col.jobdesk, col.member_type || 'mahasiswa');
                 });
             }
 
@@ -2509,7 +2534,7 @@
             if (!section) return;
 
             section.style.display = isKolaborasi ? 'block' : 'none';
-            section.querySelectorAll('input').forEach(inp => {
+            section.querySelectorAll('input, select').forEach(inp => {
                 inp.disabled = !isKolaborasi;
             });
 
@@ -2518,7 +2543,7 @@
             }
         }
 
-        function addEditCollaborator(name = '', nim = '', jobdesk = '') {
+        function addEditCollaborator(name = '', nim = '', jobdesk = '', memberType = 'mahasiswa') {
             const list = document.getElementById('editCollabList');
             if (list.children.length >= 10) {
                 alert('Maksimal 10 anggota kolaborasi.');
@@ -2526,13 +2551,19 @@
             }
 
             const idx = editCollabCounter++;
+            const idPlaceholder = (memberType === 'mahasiswa') ? 'NIM' : 'NIP';
             const row = document.createElement('div');
             row.className = 'collab-row';
             row.id = 'editCollabRow' + idx;
             row.innerHTML = `
-                <input type="text" name="collaborators[${idx}][name]" value="${name.replace(/"/g, '&quot;')}" placeholder="Nama anggota" required>
-                <input type="text" name="collaborators[${idx}][nim]" value="${nim.replace(/"/g, '&quot;')}" placeholder="NIM">
-                <input type="text" name="collaborators[${idx}][jobdesk]" value="${jobdesk.replace(/"/g, '&quot;')}" placeholder="Jobdesk / Peran (cth: UI Designer)" required>
+                <select name="collaborators[${idx}][member_type]" onchange="updateCollabIdPlaceholder(this)">
+                    <option value="mahasiswa" ${memberType === 'mahasiswa' ? 'selected' : ''}>Mahasiswa</option>
+                    <option value="dosen" ${memberType === 'dosen' ? 'selected' : ''}>Dosen</option>
+                    <option value="dpl" ${memberType === 'dpl' ? 'selected' : ''}>DPL</option>
+                </select>
+                <input type="text" name="collaborators[${idx}][name]" value="${(name || '').replace(/"/g, '&quot;')}" placeholder="Nama anggota" required>
+                <input type="text" class="collab-id-input" name="collaborators[${idx}][nim]" value="${(nim || '').replace(/"/g, '&quot;')}" placeholder="${idPlaceholder}">
+                <input type="text" name="collaborators[${idx}][jobdesk]" value="${(jobdesk || '').replace(/"/g, '&quot;')}" placeholder="Jobdesk / Peran (cth: UI Designer)" required>
                 <button type="button" class="btn-remove-collab" onclick="removeCollaborator('editCollabRow${idx}')">
                     <i class="fa-solid fa-xmark"></i>
                 </button>

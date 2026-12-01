@@ -1399,9 +1399,10 @@
                 'youtubeUrl'    => $p->youtube_url,
                 'driveUrl'      => $p->drive_url,
                 'collaborators' => $p->collaborators->map(fn($c) => [
-                    'name'    => $c->name,
-                    'nim'     => $c->nim,
-                    'jobdesk' => $c->jobdesk,
+                    'name'        => $c->name,
+                    'member_type' => $c->member_type ?? 'mahasiswa',
+                    'nim'         => $c->nim,
+                    'jobdesk'     => $c->jobdesk,
                 ])->values()->toArray(),
             ];
         });
@@ -1802,13 +1803,23 @@
                     const initials = col.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
                     const colors = ['#10b981','#0284c7','#047857','#8b5cf6','#f59e0b','#ec4899'];
                     const color = colors[i % colors.length];
+                    const typeMap = {
+                        mahasiswa: { label: 'Mahasiswa', bg: '#dcfce7', text: '#166534', idLabel: 'NIM' },
+                        dosen:     { label: 'Dosen',     bg: '#ede9fe', text: '#5b21b6', idLabel: 'NIP' },
+                        dpl:       { label: 'DPL',       bg: '#fef3c7', text: '#92400e', idLabel: 'NIP' }
+                    };
+                    const mType = typeMap[col.member_type] || typeMap.mahasiswa;
                     const row = document.createElement('div');
                     row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f8fafc;border-radius:10px;border:1.5px solid #e2e8f0;';
                     row.innerHTML = `
                         <div style="width:36px;height:36px;border-radius:10px;background:${color};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.82rem;flex-shrink:0;">${initials}</div>
                         <div style="flex:1;min-width:0;">
-                            <div style="font-weight:700;font-size:0.88rem;color:#0f172a;">${col.name}${col.nim ? ` <span style="font-size:0.72rem;color:#64748b;font-weight:600;">(${col.nim})</span>` : ''}</div>
-                            <div style="font-size:0.78rem;color:#64748b;margin-top:1px;"><i class="fa-solid fa-briefcase" style="margin-right:4px;color:${color};"></i>${col.jobdesk}</div>
+                            <div style="font-weight:700;font-size:0.88rem;color:#0f172a;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                                <span>${col.name}</span>
+                                <span style="font-size:0.68rem;font-weight:800;padding:2px 8px;border-radius:50px;background:${mType.bg};color:${mType.text};">${mType.label}</span>
+                                ${col.nim ? `<span style="font-size:0.72rem;color:#64748b;font-weight:600;">(${mType.idLabel}: ${col.nim})</span>` : ''}
+                            </div>
+                            <div style="font-size:0.78rem;color:#64748b;margin-top:2px;"><i class="fa-solid fa-briefcase" style="margin-right:4px;color:${color};"></i>${col.jobdesk}</div>
                         </div>
                     `;
                     collabList.appendChild(row);

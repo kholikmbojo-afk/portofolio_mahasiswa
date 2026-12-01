@@ -12,6 +12,7 @@ class ProjectCollaborator extends Model
     protected $fillable = [
         'project_id',
         'name',
+        'member_type',
         'nim',
         'jobdesk',
         'order',

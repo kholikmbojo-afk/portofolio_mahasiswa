@@ -92,7 +92,8 @@ class MahasiswaController extends Controller
             // Kolaborator (hanya wajib kalau kolaborasi)
             'collaborators'              => 'nullable|array|max:10',
             'collaborators.*.name'       => 'required_if:project_type,kolaborasi|string|max:100',
-            'collaborators.*.nim'        => 'nullable|string|max:20',
+            'collaborators.*.member_type'=> 'nullable|in:mahasiswa,dosen,dpl',
+            'collaborators.*.nim'        => 'nullable|string|max:30',
             'collaborators.*.jobdesk'    => 'required_if:project_type,kolaborasi|string|max:150',
         ], [
             'title.required'                      => 'Judul karya wajib diisi.',
@@ -166,14 +167,20 @@ class MahasiswaController extends Controller
 
         // Simpan data kolaborator jika tipe kolaborasi
         if ($validated['project_type'] === 'kolaborasi' && !empty($validated['collaborators'])) {
+            if (!\Illuminate\Support\Facades\Schema::hasColumn('project_collaborators', 'member_type')) {
+                \Illuminate\Support\Facades\Schema::table('project_collaborators', function ($table) {
+                    $table->string('member_type')->default('mahasiswa')->after('name');
+                });
+            }
             foreach ($validated['collaborators'] as $i => $col) {
                 if (!empty(trim($col['name'])) && !empty(trim($col['jobdesk']))) {
                     \App\Models\ProjectCollaborator::create([
-                        'project_id' => $newProject->id,
-                        'name'       => trim($col['name']),
-                        'nim'        => trim($col['nim'] ?? ''),
-                        'jobdesk'    => trim($col['jobdesk']),
-                        'order'      => $i,
+                        'project_id'  => $newProject->id,
+                        'name'        => trim($col['name']),
+                        'member_type' => $col['member_type'] ?? 'mahasiswa',
+                        'nim'         => trim($col['nim'] ?? ''),
+                        'jobdesk'     => trim($col['jobdesk']),
+                        'order'       => $i,
                     ]);
                 }
             }
@@ -267,7 +274,8 @@ class MahasiswaController extends Controller
             'image_url'                  => 'nullable|url|max:500',
             'collaborators'              => 'nullable|array|max:10',
             'collaborators.*.name'       => 'required_if:project_type,kolaborasi|string|max:100',
-            'collaborators.*.nim'        => 'nullable|string|max:20',
+            'collaborators.*.member_type'=> 'nullable|in:mahasiswa,dosen,dpl',
+            'collaborators.*.nim'        => 'nullable|string|max:30',
             'collaborators.*.jobdesk'    => 'required_if:project_type,kolaborasi|string|max:150',
         ], [
             'title.required'                      => 'Judul karya wajib diisi.',
@@ -338,14 +346,20 @@ class MahasiswaController extends Controller
         // Perbarui data kolaborator
         \App\Models\ProjectCollaborator::where('project_id', $project->id)->delete();
         if ($validated['project_type'] === 'kolaborasi' && !empty($validated['collaborators'])) {
+            if (!\Illuminate\Support\Facades\Schema::hasColumn('project_collaborators', 'member_type')) {
+                \Illuminate\Support\Facades\Schema::table('project_collaborators', function ($table) {
+                    $table->string('member_type')->default('mahasiswa')->after('name');
+                });
+            }
             foreach ($validated['collaborators'] as $i => $col) {
                 if (!empty(trim($col['name'])) && !empty(trim($col['jobdesk']))) {
                     \App\Models\ProjectCollaborator::create([
-                        'project_id' => $project->id,
-                        'name'       => trim($col['name']),
-                        'nim'        => trim($col['nim'] ?? ''),
-                        'jobdesk'    => trim($col['jobdesk']),
-                        'order'      => $i,
+                        'project_id'  => $project->id,
+                        'name'        => trim($col['name']),
+                        'member_type' => $col['member_type'] ?? 'mahasiswa',
+                        'nim'         => trim($col['nim'] ?? ''),
+                        'jobdesk'     => trim($col['jobdesk']),
+                        'order'       => $i,
                     ]);
                 }
             }
